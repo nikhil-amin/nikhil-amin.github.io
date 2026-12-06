@@ -41,7 +41,7 @@
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="css/main.css?v=15" />
 
-    <script type="module" src="js/main.js?v=10"></script>
+    <script type="module" src="js/main.js?v=11"></script>
 </head>
 
 <body>
@@ -54,6 +54,10 @@
         <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="square">
             <path d="M12 4v15M5 12l7 7 7-7" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M12 3v12M6 10l6 6 6-6M4 21h16" />
         </symbol>
         <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="square">
@@ -187,7 +191,10 @@
                     <div class="cover__actions">
                         <a class="btn btn--primary" href="#contact">Let’s connect
                             <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                        <a class="btn" href="#about">Read the story</a>
+                        <a class="btn" href="assets/documents/Nikhil-Amin-Resume.pdf"
+                            download="Nikhil-Amin-Resume.pdf" type="application/pdf" data-resume>
+                            <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                            Download résumé<span class="visually-hidden"> (PDF, 1 page, 107 KB)</span></a>
                     </div>
                 </div>
 
@@ -644,6 +651,11 @@
                                 <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
                                 <span data-copy-label>Copy address</span>
                             </button>
+                            <a class="btn btn--ghost-light" href="assets/documents/Nikhil-Amin-Resume.pdf"
+                                download="Nikhil-Amin-Resume.pdf" type="application/pdf" data-resume>
+                                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                                Résumé<span class="visually-hidden">: download PDF, 1 page, 107 KB</span>
+                            </a>
                         </div>
 
                         <p class="contact__local">

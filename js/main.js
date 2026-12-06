@@ -10,6 +10,7 @@ import { initGallery } from './modules/gallery.js';
 import { initWriting } from './modules/writing.js';
 import { initCertificates } from './modules/certificates.js';
 import { initContact } from './modules/contact.js';
+import { initResume } from './modules/resume.js';
 
 /** Fill [data-years-since="2019"] with whole years of experience, e.g. "7+". */
 function initYears() {
@@ -28,6 +29,7 @@ const features = {
   initWriting,
   initCertificates,
   initContact,
+  initResume,
   initMotion, // last, so it also sees dynamically rendered [data-reveal] nodes
 };
 
