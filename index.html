@@ -1,419 +1,797 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-IN">
 
 <head>
-    <title>Nikhil Amin | Full Stack Java Developer</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nikhil Amin — Senior Java Full Stack Developer &amp; AI Builder, Bengaluru</title>
     <meta name="description"
-        content="Nikhil Amin - Senior Java Full Stack Developer, Cloud-Native Systems, Performance Optimization Expert" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="preconnect" href="https://ik.imagekit.io">
-    <link rel="shortcut icon" href="https://ik.imagekit.io/nikhilamin/Personal/Nikhil-01.jpg?updatedAt=1748715033353"
-        type="image/x-icon">
-    <link rel="stylesheet" href="css/main.css?v=2" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <noscript>
-        <link rel="stylesheet" href="css/noscript.css" />
-    </noscript>
+        content="Nikhil Amin — Senior Java Full Stack Developer and AI builder in Bengaluru, India. Java 21, Spring Boot, Spring WebFlux, React, Kafka and AWS; GenAI with Claude, Gemini and Vertex AI. Also sketches and writes the Jai Veeru Java Adventures." />
+    <meta name="author" content="Nikhil Amin" />
+    <meta name="theme-color" content="#F7F4EC" />
+    <link rel="canonical" href="https://nikhilamin.com/" />
+
+    <!-- Social cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nikhilamin.com/" />
+    <meta property="og:title" content="Nikhil Amin — Senior Java Full Stack Developer &amp; AI Builder" />
+    <meta property="og:description"
+        content="Building scalable, production-grade applications with Java 21, Spring Boot, React, Kafka and AWS." />
+    <meta property="og:image" content="https://nikhilamin.com/assets/images/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pen-and-ink portrait of Nikhil Amin beside his name and title" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+
+    <!-- Mark JS as available before first paint (enables progressive enhancements in CSS). -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preconnect" href="https://ik.imagekit.io" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image"
+        href="assets/images/nikhil-portrait-720.webp"
+        imagesrcset="assets/images/nikhil-portrait-480.webp 480w, assets/images/nikhil-portrait-720.webp 720w, assets/images/nikhil-portrait-896.webp 896w"
+        imagesizes="(min-width: 56.25em) 22rem, 78vw" type="image/webp" fetchpriority="high" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="css/main.css?v=14" />
+
+    <script type="module" src="js/main.js?v=9"></script>
 </head>
 
-<body class="is-preload">
+<body>
+    <!-- Icon sprite (referenced via <use href="#i-…">) -->
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M7 17 17 7M8 7h9v9" />
+        </symbol>
+        <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M12 4v15M5 12l7 7 7-7" />
+        </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M20 12H5M12 5l-7 7 7 7" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M4 12h15M12 5l7 7-7 7" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="square">
+            <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="3" y="5" width="18" height="14" />
+            <path d="m3 6 9 7 9-7" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linejoin="round">
+            <path
+                d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+        </symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+            <path
+                d="M9 9h4v1.8c.6-1.1 2-2.2 4.1-2.2C21 8.6 22 11 22 14.3V21h-4v-6c0-1.5-.3-3.1-2.2-3.1S13 13.4 13 15v6H9z" />
+        </symbol>
+        <symbol id="i-github" viewBox="0 0 16 16" fill="currentColor">
+            <path
+                d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <rect x="8" y="8" width="13" height="13" />
+            <path d="M16 8V3H3v13h5" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25"
+            stroke-linecap="square">
+            <path d="m4 12.5 5 5L20 6.5" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-medium" viewBox="0 0 24 24" fill="currentColor">
+            <ellipse cx="6.8" cy="12" rx="6.8" ry="6.9" />
+            <ellipse cx="17.6" cy="12" rx="3.4" ry="6.5" />
+            <ellipse cx="22.6" cy="12" rx="1.2" ry="5.8" />
+        </symbol>
+        <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="12" cy="9" r="6" />
+            <path d="m8.5 13.9-1.5 7.6 5-3 5 3-1.5-7.6" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor">
+            <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </symbol>
+    </svg>
 
-    <!-- Particles Background -->
-    <div id="particles-js"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Wrapper -->
-    <div id="wrapper">
+    <!-- ===================== Masthead ===================== -->
+    <header class="masthead">
+        <div class="masthead__inner container">
+            <a class="brand" href="#home" aria-label="Nikhil Amin, back to the top">
+                <img class="brand__avatar"
+                    src="assets/icons/avatar-112.webp"
+                    alt="" width="40" height="40" />
+                <span class="brand__name">Nikhil Amin</span>
+                <span class="brand__issue" aria-hidden="true">Vol. 2026</span>
+            </a>
 
-        <!-- Header/Nav -->
-        <header id="header">
-            <div class="logo">
-                <span class="icon"><img
-                        src="https://ik.imagekit.io/nikhilamin/Personal/Nikhil-01.jpg?updatedAt=1748715033353"
-                        alt="Nikhil Amin" /></span>
-            </div>
-            <div class="content">
-                <div class="inner">
-                    <h1>Nikhil Amin</h1>
-                    <p>Senior Java Full Stack Developer | Cloud-Native Systems | Performance Optimization Expert</p>
-                    <p class="tagline">Optimizing legacy systems into future-ready applications.</p>
-                </div>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#portfolio">Portfolio</a></li>
-                    <li><a href="#artworks">Artworks</a></li>
-                    <li><a href="#blogs">Blogs</a></li>
-                    <li><a href="#certificates">Certificates</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+            <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav"
+                aria-expanded="false" aria-label="Open menu">
+                <span class="nav-toggle__bars" aria-hidden="true"></span>
+                <span class="nav-toggle__text" aria-hidden="true">Menu</span>
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
+                <ol class="site-nav__list">
+                    <li><a href="#about"><span class="site-nav__num" aria-hidden="true">01</span>About</a></li>
+                    <li><a href="#experience"><span class="site-nav__num" aria-hidden="true">02</span>Experience</a>
+                    </li>
+                    <li><a href="#artworks"><span class="site-nav__num" aria-hidden="true">03</span>Artworks</a></li>
+                    <li><a href="#blogs"><span class="site-nav__num" aria-hidden="true">04</span>Writing</a></li>
+                    <li><a href="#certificates"><span class="site-nav__num" aria-hidden="true">05</span>Certificates</a>
+                    </li>
+                    <li><a href="#contact"><span class="site-nav__num" aria-hidden="true">06</span>Contact</a></li>
+                </ol>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <!-- Main -->
-        <div id="main">
+    <main id="main" tabindex="-1">
 
-            <!-- Home -->
-            <article id="home" class="panel intro active">
-                <div class="split">
-                    <div class="content">
-                        <h1>Hello, I'm <span class="highlight">Nikhil Amin</span></h1>
-                        <h2>Senior Full Stack Java Developer</h2>
-                        <p>Transforming enterprise monoliths into modern, scalable, and reactive systems.</p>
-                        <div class="actions">
-                            <a href="#contact" class="button primary">Let's Connect</a>
-                            <a href="#about" class="button">Learn More</a>
-                        </div>
-                    </div>
-                    <div class="image">
-                        <img src="https://ik.imagekit.io/nikhilamin/Personal/16835FC5-F976-4444-AACA-FD652EE0701A.png?updatedAt=1748714367980"
-                            alt="Nikhil Amin" fetchpriority="high" />
+        <!-- ===================== Cover / Home ===================== -->
+        <section id="home" class="cover" aria-labelledby="cover-title">
+            <div class="container cover__grid">
+                <div class="cover__text">
+                    <p class="kicker">
+                        <svg class="icon" aria-hidden="true"><use href="#i-pin" /></svg>
+                        Bengaluru, India
+                        <span class="kicker__sep" aria-hidden="true">/</span>
+                        <span><span data-years-since="2019">7+</span> years in production</span>
+                    </p>
+
+                    <h1 id="cover-title" class="cover__title">
+                        <span class="cover__first">Nikhil</span>
+                        <span class="cover__last">Amin<span class="cover__dot" aria-hidden="true">.</span></span>
+                    </h1>
+
+                    <p class="cover__role">
+                        Senior Java Full Stack Developer <em class="cover__amp">&amp;</em> <span class="nowrap">AI builder</span>
+                    </p>
+
+                    <p class="cover__dek">
+                        Building scalable, production-grade applications with Java 21, Spring Boot, React,
+                        Kafka and AWS, and GenAI apps with Claude, Gemini, Vertex AI and RAG.
+                    </p>
+
+                    <ul class="tag-row" aria-label="Focus areas">
+                        <li class="tag">Java 21 · Spring Boot 4</li>
+                        <li class="tag">React · Kafka · AWS</li>
+                        <li class="tag">Reactive Microservices</li>
+                    </ul>
+
+                    <div class="cover__actions">
+                        <a class="btn btn--primary" href="#contact">Let’s connect
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+                        <a class="btn" href="#about">Read the story</a>
                     </div>
                 </div>
-            </article>
 
-            <!-- About -->
-            <article id="about" class="panel">
-                <header>
-                    <h2>About Me</h2>
+                <figure class="cover__portrait">
+                    <div class="print">
+                        <img src="assets/images/nikhil-portrait-720.webp"
+                            srcset="assets/images/nikhil-portrait-480.webp 480w, assets/images/nikhil-portrait-720.webp 720w, assets/images/nikhil-portrait-896.webp 896w"
+                            sizes="(min-width: 56.25em) 22rem, 78vw" width="896" height="1200"
+                            alt="Pen-and-ink portrait of Nikhil Amin, smiling, in glasses and a checked shirt" fetchpriority="high" decoding="async" />
+                    </div>
+                    <figcaption class="fig-caption">Fig. 01 — Optimizing legacy systems into future-ready
+                        applications.</figcaption>
+                </figure>
+
+                <!-- Spotlight: Jai Veeru -->
+                <aside class="spotlight" aria-labelledby="spotlight-title" data-reveal>
+                    <p class="spotlight__label">Featured series</p>
+                    <h2 id="spotlight-title" class="spotlight__title">Jai Veeru <em>Java Adventures</em></h2>
+                    <p class="spotlight__dek">A 16-chapter story series on Medium: Jai and Veeru take on
+                        phantom threads, singleton paradoxes, circuit breakers and the Log4j curse.</p>
+                    <div class="spotlight__actions">
+                        <a class="btn btn--small btn--primary"
+                            href="https://medium.com/@aminnikhil073/chapter-1-the-tale-of-two-threads-7e91d437e90d"
+                            target="_blank" rel="noopener">Start at Chapter 1<span class="visually-hidden"> (opens
+                                Medium in a new tab)</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                        <a class="btn btn--small" href="#blogs" data-writing-filter="jai-veeru">All 16 chapters</a>
+                    </div>
+                </aside>
+
+                <!-- In this issue (table of contents) -->
+                <nav class="toc" aria-label="In this issue" data-reveal>
+                    <p class="toc__label">In this issue</p>
+                    <ol class="toc__list">
+                        <li><a href="#about"><span>01</span> About me</a></li>
+                        <li><a href="#experience"><span>02</span> Experience &amp; skills</a></li>
+                        <li><a href="#artworks"><span>03</span> Artworks</a></li>
+                        <li><a href="#blogs"><span>04</span> Writing</a></li>
+                        <li><a href="#certificates"><span>05</span> Certificates</a></li>
+                        <li><a href="#contact"><span>06</span> Contact</a></li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- ===================== 01 About ===================== -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 01</p>
+                    <h2 id="about-title" class="section-head__title">About <em>me</em></h2>
                 </header>
-                <div class="about-content">
-                    <div class="bio">
+
+                <div class="about">
+                    <div class="about__body prose" data-reveal>
+                        <p class="lede">
+                            I’m a Senior Java Full Stack Developer with <span data-years-since="2019">7+</span> years
+                            of experience building scalable, production-grade applications using Java 21, Spring Boot,
+                            React, Kafka and AWS.
+                        </p>
                         <p>
-                            I'm a Java Full Stack Developer with over 6 years of experience in building scalable
-                            enterprise applications, modernizing legacy systems, and leading performance-driven
-                            solutions.
-                            I specialize in Java 21, Spring Boot 3, WebFlux, and PostgreSQL, with deep experience in
-                            implementing cloud-native patterns, reactive microservices, and production-grade
-                            observability using Grafana and Splunk.
-                            Beyond code, I mentor junior developers, write technical blogs, and sketch in my free time.
+                            I design clean architectures and deliver high-impact solutions in fast-paced environments:
+                            event-driven services on Kafka, non-blocking APIs with Spring WebFlux, containerized
+                            deployments on AWS ECS, and production observability with Grafana, Splunk and Dynatrace.
+                            I’ve led platform upgrades to Java 17, Java 21 and Spring Boot 3, and lately I’ve been
+                            building generative-AI applications with Claude, Gemini and Vertex AI.
+                        </p>
+                        <p>
+                            Beyond code, I mentor developers, write technical blogs, and sketch in my free time.
                             I believe in writing clean, maintainable code and designing systems that scale with
                             confidence.
                         </p>
+                    </div>
 
-                        <h3>Education</h3>
-                        <div class="education">
-                            <div class="edu-item">
-                                <h4>Bachelor of Engineering</h4>
-                                <p>
-                                    P. A. College of Engineering, Mangalore
-                                    <br>2015 - 2019
-                                </p>
+                    <aside class="about__aside" aria-label="Education and achievements">
+                        <div class="note" data-reveal>
+                            <h3 class="note__title">Education</h3>
+                            <p class="note__strong">Bachelor of Engineering in Computer Science</p>
+                            <p>P. A. College of Engineering, Mangalore</p>
+                            <p class="mono">2015 – 2019</p>
+                        </div>
+
+                        <div class="note note--award" data-reveal>
+                            <div class="stamp" aria-hidden="true">
+                                <span class="stamp__top">Winner</span>
+                                <span class="stamp__year">2018</span>
+                                <span class="stamp__bottom">Epitome</span>
                             </div>
-                            <div class="edu-item">
-                                <h4>Achievements</h4>
-                                <ul>
-                                    <li>Winner, Epitome 2018 Coding Event (AIMIT, Karnataka)</li>
-                                    <li>Built a full-stack NPTEL website for video access</li>
+                            <h3 class="note__title">Achievements</h3>
+                            <ul class="note__list">
+                                <li><strong>Winner, Epitome 2018 Coding Event</strong> (AIMIT, Karnataka)</li>
+                                <li>Built a full-stack NPTEL website for video access</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 02 Experience & Skills ===================== -->
+        <section id="experience" class="section section--linen" aria-labelledby="experience-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 02</p>
+                    <h2 id="experience-title" class="section-head__title">Experience <em>&amp; skills</em></h2>
+                    <p class="section-head__dek"><span data-years-since="2019">7+</span> years building
+                        scalable, production-grade, observable systems.</p>
+                </header>
+
+                <!-- Impact at a glance -->
+                <ul class="metrics" id="portfolio" aria-label="Impact highlights">
+                    <li class="metric" data-reveal>
+                        <span class="metric__value">30<span>%</span></span>
+                        <span class="metric__label">Reduction in application load time on a Business Continuity
+                            platform</span>
+                    </li>
+                    <li class="metric" data-reveal>
+                        <span class="metric__value">92<span>%</span></span>
+                        <span class="metric__label">Fewer tickets logged per month through optimization and bug
+                            resolution</span>
+                    </li>
+                    <li class="metric" data-reveal>
+                        <span class="metric__value">100<span>+</span></span>
+                        <span class="metric__label">Managers across regional and global teams using a platform I
+                            owned end to end</span>
+                    </li>
+                    <li class="metric" data-reveal>
+                        <span class="metric__value">1,000<span>+</span></span>
+                        <span class="metric__label">Resources managed for disaster-recovery planning</span>
+                    </li>
+                </ul>
+
+                <!-- Timeline -->
+                <ol class="timeline" aria-label="Work history">
+                    <li class="job" data-reveal>
+                        <p class="job__period mono"><time datetime="2022-03">Mar 2022</time> — Present</p>
+                        <div class="job__card">
+                            <div class="job__head">
+                                <div class="company-mark company-mark--accenture">
+                                    <img class="company-mark__logo" src="assets/logos/accenture.svg" alt=""
+                                        width="120" height="40" loading="lazy" decoding="async" />
+                                    <span class="company-mark__fallback" aria-hidden="true">Acn</span>
+                                </div>
+                                <div>
+                                    <h3 class="job__role">Custom Software Engineering Specialist</h3>
+                                    <p class="job__company">Accenture</p>
+                                </div>
+                            </div>
+                            <ul class="job__list">
+                                <li>Developing a full-stack application with <b>React, Java 21 and Spring Boot 4</b>,
+                                    publishing events to <b>Kafka</b> for asynchronous integration with downstream
+                                    services, with containerized services deployed on <b>AWS ECS</b>.</li>
+                                <li>Modernized legacy synchronous services with <b>Spring WebFlux</b> for non-blocking
+                                    request handling, significantly increasing throughput and reducing latency under
+                                    high-concurrency workloads.</li>
+                                <li>Led the upgrade to <b>Java 17, Java 21 and Spring Boot 3</b>, keeping applications
+                                    on modern standards.</li>
+                                <li>Improved production observability with <b>Grafana</b> dashboards, <b>Splunk</b> log
+                                    analysis and proactive monitoring workflows, reducing debugging and incident
+                                    resolution time.</li>
+                                <li>Strengthened reliability with comprehensive <b>JUnit</b> testing and better
+                                    maintainability standards across critical services.</li>
+                                <li>Ran performance testing with <b>JMeter and BlazeMeter</b> to optimize application
+                                    efficiency.</li>
+                                <li>Built dashboards for application statistics and took part in production releases
+                                    and <b>ServiceNow</b> change management.</li>
+                            </ul>
+                            <div class="job__stack">
+                                <p class="job__stack-label">Tools &amp; technologies</p>
+                                <ul class="tag-row" aria-label="Tools and technologies at Accenture">
+                                    <li class="tag">Java 21</li>
+                                    <li class="tag">Java 17</li>
+                                    <li class="tag">Spring Boot 4</li>
+                                    <li class="tag">Spring WebFlux</li>
+                                    <li class="tag">REST APIs</li>
+                                    <li class="tag">React</li>
+                                    <li class="tag">Kafka</li>
+                                    <li class="tag">AWS ECS</li>
+                                    <li class="tag">Git</li>
+                                    <li class="tag">Jenkins</li>
+                                    <li class="tag">Splunk</li>
+                                    <li class="tag">Dynatrace</li>
+                                    <li class="tag">Grafana</li>
                                 </ul>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </article>
+                    </li>
 
-            <!-- Experience -->
-            <article id="experience" class="panel">
-                <header>
-                    <h2>Work Experience</h2>
-                </header>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>Custom Software Engineer Sr Analyst</h3>
-                            <h4>Accenture</h4>
-                            <p class="period">2022 - Present</p>
-                            <ul>
-                                <li>Migrated systems to Java WebFlux for better concurrency and scalability.</li>
-                                <li>Upgraded legacy applications to Java 21 and Spring Boot 3.</li>
-                                <li>Created real-time dashboards in Grafana and Splunk for production monitoring.</li>
-                                <li>Reduced deployment time by 50% through CI/CD automation.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>System Engineer</h3>
-                            <h4>TCS</h4>
-                            <p class="period">2019 - 2022</p>
-                            <ul>
-                                <li>Improved application load time by 40% through code and query optimization.</li>
-                                <li>Reduced support ticket volume by 92% through proactive issue resolution</li>
-                                <li>Conducted technical training for team members on best practices</li>
-                                <li>Implemented automated testing frameworks to improve code quality</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <h3>Internships</h3>
-                            <h4>Stribon Technologies | Smartcache Networks</h4>
-                            <p class="period">Prior to 2019</p>
-                            <ul>
-                                <li>Gained hands-on experience with industry-standard technologies</li>
-                                <li>Contributed to real-world projects under senior developer guidance</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Skills -->
-            <article id="skills" class="panel">
-                <header>
-                    <h2>Technical Skills</h2>
-                </header>
-                <div class="skills-container">
-                    <div class="skill-category">
-                        <h3>DevOps & Tools</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Docker</span>
-                            <span class="skill-tag">Jenkins</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">CI/CD Pipelines</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Monitoring & Observability</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Grafana</span>
-                            <span class="skill-tag">Splunk</span>
-                            <span class="skill-tag">Dynatrace</span>
-                            <span class="skill-tag">JMeter</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Languages & Frameworks</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Java 21</span>
-                            <span class="skill-tag">Spring Boot 3</span>
-                            <span class="skill-tag">Spring WebFlux</span>
-                            <span class="skill-tag">REST APIs</span>
-                            <span class="skill-tag">Microservices</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">Angular</span>
-                            <span class="skill-tag">HTML</span>
-                            <span class="skill-tag">CSS</span>
-                            <span class="skill-tag">JavaScript</span>
-                            <span class="skill-tag">PostgreSQL</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Testing</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">JUnit 5</span>
-                            <span class="skill-tag">Mockito</span>
-                            <span class="skill-tag">Integration Testing</span>
-                            <span class="skill-tag">Postman</span>
-                        </div>
-                    </div>
-                    <div class="skill-category">
-                        <h3>Soft Skills</h3>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Team Training</span>
-                            <span class="skill-tag">Performance Optimization</span>
-                            <span class="skill-tag">Technical Mentorship</span>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Portfolio -->
-            <article id="portfolio" class="panel">
-                <header>
-                    <h2>Professional Highlights</h2>
-                </header>
-                <div class="highlights-grid">
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="fas fa-rocket"></i>
-                        </div>
-                        <h3>Java 21 + Spring Boot 3 Migration</h3>
-                        <p>Led enterprise-wide migration to latest Java and Spring Boot versions, resulting in 30%
-                            performance improvement and enhanced security posture.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="fas fa-bolt"></i>
-                        </div>
-                        <h3>Reactive Programming with WebFlux</h3>
-                        <p>Implemented reactive programming patterns using WebFlux, improving system responsiveness and
-                            throughput for high-traffic applications.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h3>92% Ticket Reduction</h3>
-                        <p>Achieved dramatic reduction in support tickets through proactive monitoring, code
-                            optimization, and automated testing implementation.</p>
-                    </div>
-                    <div class="highlight-card">
-                        <div class="highlight-icon">
-                            <i class="fas fa-tachometer-alt"></i>
-                        </div>
-                        <h3>Dashboards & Automation</h3>
-                        <p>Created comprehensive monitoring dashboards and automated performance testing pipelines to
-                            ensure consistent application health.</p>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Artworks -->
-            <article id="artworks" class="panel">
-                <header>
-                    <h2>My Artworks</h2>
-                </header>
-                <p>Not just a developer—an artist at heart. ❤️ This is a curated collection of my hand-drawn sketches ✏️
-                    and digital creations 🖼️.</p>
-                <div class="artwork-gallery" id="artwork-gallery">
-                    <!-- Artwork images will be loaded dynamically from JSON -->
-                    <div class="loading">Loading artworks...</div>
-                </div>
-            </article>
-
-            <!-- Blogs -->
-            <article id="blogs" class="panel">
-                <header>
-                    <h2>What I’ve Been Writing</h2>
-                </header>
-                <p>I share my technical insights 🧠, adventures in coding 💻, and lessons learned from real-world
-                    projects 🚀.</p>
-                <div class="blogs-filter">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="Java Adventures">Java Adventures</button>
-                    <button class="filter-btn" data-filter="AI & Cloud">AI & Cloud</button>
-                </div>
-                <div class="blogs-container" id="blogs-container">
-                    <!-- Blog cards will be loaded dynamically from JS -->
-                    <div class="loading">Loading blog articles...</div>
-                </div>
-            </article>
-
-            <!-- Certificates -->
-            <article id="certificates" class="panel">
-                <header>
-                    <h2>My Certificates</h2>
-                </header>
-                <p>Professional certifications and skill badges that showcase my continuous learning journey 🎓 and
-                    technical expertise 🔍.</p>
-                <div class="certificates-container" id="certificates-container">
-                    <!-- Certificate cards will be loaded dynamically from JS -->
-                    <div class="loading">Loading certificates...</div>
-                </div>
-            </article>
-
-            <!-- Contact -->
-            <article id="contact" class="panel">
-                <header>
-                    <h2>Get In Touch</h2>
-                </header>
-                <div class="contact-container">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:amin.nikhil@outlook.com">amin.nikhil@outlook.com</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone"></i>
-                            <a href="tel:+919928344653">+91 812 304 4768</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-linkedin"></i>
-                            <a href="https://linkedin.com/in/nikhilamin073"
-                                target="_blank">linkedin.com/in/nikhilamin073</a>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/nikhil-amin" target="_blank">github.com/nikhil-amin</a>
-                        </div>
-                    </div>
-                    <div class="contact-form">
-                        <form id="contact-form">
-                            <div class="fields">
-                                <div class="field half">
-                                    <label for="name">Name</label>
-                                    <input type="text" name="from_name" id="name" required />
+                    <li class="job" data-reveal>
+                        <p class="job__period mono"><time datetime="2019-09">Sep 2019</time> — <time datetime="2022-03">Mar 2022</time></p>
+                        <div class="job__card">
+                            <div class="job__head">
+                                <div class="company-mark company-mark--tcs">
+                                    <img class="company-mark__logo" src="assets/logos/tcs.svg" alt="" width="120"
+                                        height="40" loading="lazy" decoding="async" />
+                                    <span class="company-mark__fallback" aria-hidden="true">TCS</span>
                                 </div>
-                                <div class="field half">
-                                    <label for="email">Email</label>
-                                    <input type="email" name="from_email" id="email" required />
-                                </div>
-                                <div class="field">
-                                    <label for="subject">Subject</label>
-                                    <input type="text" name="subject" id="subject" required />
-                                </div>
-                                <div class="field">
-                                    <label for="message">Message</label>
-                                    <textarea name="message" id="message" rows="4" required></textarea>
+                                <div>
+                                    <h3 class="job__role">System Engineer</h3>
+                                    <p class="job__company">Tata Consultancy Services (TCS)</p>
                                 </div>
                             </div>
-                            <div class="actions">
-                                <button type="submit" class="button primary" id="submit-btn">Send Message</button>
+                            <ul class="job__list">
+                                <li>Led development and stabilization of an internal client project for Business
+                                    Continuity Management, cutting application load time by <b>30%</b>.</li>
+                                <li>Reduced tickets logged per month by <b>92%</b> through optimization and bug
+                                    resolution.</li>
+                                <li>Owned backend and frontend development of a Business Continuity platform used by
+                                    <b>100+ managers</b> across regional and global teams, managing <b>1,000+
+                                    resources</b>, to support disaster-recovery planning.</li>
+                                <li>Designed and implemented <b>SBWS (Secure Borderless Workspace)</b> during the
+                                    pandemic, giving distributed teams secure, uninterrupted access and keeping
+                                    operations running in restricted environments.</li>
+                                <li>Built modular workflows and bulk data import/export for large-scale team and
+                                    resource data, improving accuracy and significantly reducing manual onboarding.</li>
+                                <li>Trained <b>10 team members</b> on the application’s functionality and technical
+                                    structure.</li>
+                            </ul>
+                            <div class="job__stack">
+                                <p class="job__stack-label">Tools &amp; technologies</p>
+                                <ul class="tag-row" aria-label="Tools and technologies at TCS">
+                                    <li class="tag">Java 8</li>
+                                    <li class="tag">Spring</li>
+                                    <li class="tag">AngularJS</li>
+                                    <li class="tag">HTML</li>
+                                    <li class="tag">CSS</li>
+                                    <li class="tag">JavaScript</li>
+                                    <li class="tag">Git</li>
+                                    <li class="tag">Control-M</li>
+                                </ul>
                             </div>
-                        </form>
-                    </div>
+                        </div>
+                    </li>
+
+                    <li class="job" data-reveal>
+                        <p class="job__period mono">Prior to 2019</p>
+                        <div class="job__card">
+                            <div class="job__head">
+                                <div class="company-mark company-mark--fallback">
+                                    <span class="company-mark__fallback" aria-hidden="true">Int</span>
+                                </div>
+                                <div>
+                                    <h3 class="job__role">Internships</h3>
+                                    <p class="job__company">Stribon Technologies · Smartcache Networks</p>
+                                </div>
+                            </div>
+                            <ul class="job__list">
+                                <li>Gained hands-on experience with industry-standard technologies.</li>
+                                <li>Contributed to real-world projects under senior developer guidance.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+
+                <!-- Skills -->
+                <div id="skills" class="skills">
+                    <h3 class="subhead" data-reveal>The toolkit</h3>
+                    <dl class="skills__grid">
+                        <div class="skill-group" data-reveal>
+                            <dt>Languages &amp; frameworks</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">Java 21</li>
+                                    <li class="tag">Spring Boot 4</li>
+                                    <li class="tag">Spring WebFlux</li>
+                                    <li class="tag">Microservices</li>
+                                    <li class="tag">REST APIs</li>
+                                    <li class="tag">React</li>
+                                    <li class="tag">Python</li>
+                                    <li class="tag">AngularJS</li>
+                                    <li class="tag">JavaScript</li>
+                                    <li class="tag">HTML</li>
+                                    <li class="tag">CSS</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>Messaging, cloud &amp; data</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">Kafka</li>
+                                    <li class="tag">AWS ECS</li>
+                                    <li class="tag">Docker</li>
+                                    <li class="tag">SQL</li>
+                                    <li class="tag">PostgreSQL</li>
+                                    <li class="tag">Redis</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>Build, CI &amp; tools</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">Git</li>
+                                    <li class="tag">Maven</li>
+                                    <li class="tag">Jenkins</li>
+                                    <li class="tag">IntelliJ</li>
+                                    <li class="tag">VS Code</li>
+                                    <li class="tag">Visual Studio</li>
+                                    <li class="tag">Control-M</li>
+                                    <li class="tag">ServiceNow</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>Observability &amp; performance</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">Grafana</li>
+                                    <li class="tag">Splunk</li>
+                                    <li class="tag">Dynatrace</li>
+                                    <li class="tag">JMeter</li>
+                                    <li class="tag">BlazeMeter</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>Testing</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">JUnit 5</li>
+                                    <li class="tag">Mockito</li>
+                                    <li class="tag">Integration Testing</li>
+                                    <li class="tag">Postman</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>AI &amp; GenAI</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag">Claude</li>
+                                    <li class="tag">Agentic AI</li>
+                                    <li class="tag">Gemini API</li>
+                                    <li class="tag">Vertex AI</li>
+                                    <li class="tag">Prompt Design</li>
+                                    <li class="tag">Multimodal RAG</li>
+                                    <li class="tag">Imagen</li>
+                                    <li class="tag">Streamlit</li>
+                                </ul>
+                            </dd>
+                        </div>
+                        <div class="skill-group" data-reveal>
+                            <dt>Ways of working</dt>
+                            <dd>
+                                <ul class="tag-row">
+                                    <li class="tag tag--plain">Clean Architecture</li>
+                                    <li class="tag tag--plain">Mentoring</li>
+                                    <li class="tag tag--plain">Team Training</li>
+                                    <li class="tag tag--plain">Performance Optimization</li>
+                                    <li class="tag tag--plain">Production Releases</li>
+                                </ul>
+                            </dd>
+                        </div>
+                    </dl>
                 </div>
-            </article>
-
-        </div>
-
-        <!-- Footer -->
-        <footer id="footer">
-            <div class="social-links">
-                <a href="https://linkedin.com/in/nikhilamin073" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/nikhil-amin" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://twitter.com/nikhilamin073" target="_blank"><i class="fab fa-twitter"></i></a>
             </div>
-            <p>&copy; 2026 Nikhil Amin. All rights reserved.</p>
-        </footer>
+        </section>
 
-    </div>
+        <!-- ===================== 03 Artworks ===================== -->
+        <section id="artworks" class="section" aria-labelledby="artworks-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 03</p>
+                    <h2 id="artworks-title" class="section-head__title">Art<em>works</em></h2>
+                    <p class="section-head__dek">Not just a developer — an artist at heart. A curated collection of my
+                        hand-drawn sketches and digital creations.</p>
+                </header>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.scrollex/0.2.1/jquery.scrollex.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-browser/0.1.0/jquery.browser.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/ajlkn/responsive-tools@master/dist/breakpoints.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/gh/ajlkn/responsive-tools@master/dist/util.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
+                <div id="artwork-gallery" class="gallery" role="group" aria-label="Artworks"></div>
 
-    <!-- Configuration -->
-    <script src="js/config/particles-config.js" defer></script>
+                <noscript>
+                    <p class="noscript-note">The artwork gallery needs JavaScript enabled to load.</p>
+                </noscript>
 
-    <!-- Utilities -->
-    <script src="js/utils/helpers.js" defer></script>
+                <div class="gallery__more">
+                    <p id="artwork-status" class="gallery__status mono"></p>
+                    <button id="artwork-more" class="btn" type="button" hidden>
+                        Show <span data-remaining>12</span> more
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
 
-    <!-- Data -->
-    <script src="js/data/artworks.js" defer></script>
-    <script src="js/data/blogs.js" defer></script>
-    <script src="js/data/certificates.js" defer></script>
+        <!-- ===================== 04 Writing ===================== -->
+        <section id="blogs" class="section section--linen" aria-labelledby="blogs-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 04</p>
+                    <h2 id="blogs-title" class="section-head__title">What I’ve been <em>writing</em></h2>
+                    <p class="section-head__dek">Technical insights, adventures in coding, and lessons learned from
+                        real-world projects — published on Medium.</p>
+                </header>
 
-    <!-- Core -->
-    <script src="js/core/core.js" defer></script>
-    <script src="js/core/navigation.js?v=2" defer></script>
+                <div class="toolbar">
+                    <div id="writing-filters" class="chip-row" role="group" aria-label="Filter articles by series">
+                    </div>
+                </div>
 
-    <!-- Modules -->
-    <script src="js/modules/artworks.js" defer></script>
-    <script src="js/modules/blogs.js" defer></script>
-    <script src="js/modules/certificates.js" defer></script>
-    <script src="js/modules/contact.js" defer></script>
+                <ol id="writing-list" class="entries" aria-label="Articles"></ol>
 
-    <!-- Main -->
-    <script src="js/main.js" defer></script>
+                <noscript>
+                    <p class="noscript-note">Read all articles on
+                        <a href="https://medium.com/@aminnikhil073">Medium</a>.</p>
+                </noscript>
+            </div>
+        </section>
 
+        <!-- ===================== 05 Certificates ===================== -->
+        <section id="certificates" class="section" aria-labelledby="certificates-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 05</p>
+                    <h2 id="certificates-title" class="section-head__title">Certificates <em>&amp; badges</em></h2>
+                    <p class="section-head__dek">Professional certifications and skill badges from my continuous
+                        learning journey.
+                        <a class="link-arrow"
+                            href="https://www.credly.com/users/nikhil-amin-073"
+                            target="_blank" rel="noopener">All badges on Credly<span class="visually-hidden">
+                                (opens in a new tab)</span><svg class="icon" aria-hidden="true">
+                                <use href="#i-arrow-up-right" />
+                            </svg></a>
+                    </p>
+                </header>
+
+                <ul id="certificates-list" class="badges" aria-label="Certificates"></ul>
+            </div>
+        </section>
+
+        <!-- ===================== 06 Contact ===================== -->
+        <section id="contact" class="section section--ink" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 06</p>
+                    <h2 id="contact-title" class="section-head__title">Get in <em>touch</em></h2>
+                    <p class="section-head__dek">Have a Java project, a GenAI idea, a role, or a sketch commission in mind?
+                        Drop me a line.</p>
+                </header>
+
+                <div class="contact">
+                    <!-- Primary: email -->
+                    <div class="contact__main" data-reveal>
+                        <p class="contact__eyebrow mono">The fastest way to reach me</p>
+                        <a class="contact__email" href="mailto:amin.nikhil@outlook.com">amin.nikhil<wbr />@outlook.com</a>
+
+                        <div class="contact__actions">
+                            <a class="btn btn--accent" href="mailto:amin.nikhil@outlook.com">
+                                <svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg>
+                                Write an email
+                            </a>
+                            <button class="btn btn--ghost-light" type="button" data-copy="amin.nikhil@outlook.com">
+                                <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg>
+                                <span data-copy-label>Copy address</span>
+                            </button>
+                        </div>
+
+                        <p class="contact__local">
+                            <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg>
+                            <span>Bengaluru, India · IST (UTC+5:30)<span class="contact__time" data-local-time
+                                    hidden></span></span>
+                        </p>
+
+                        <div class="contact__topics">
+                            <p class="contact__eyebrow mono" id="topics-label">Start with a topic</p>
+                            <ul class="chip-row" aria-labelledby="topics-label">
+                                <li><a class="chip chip--light"
+                                        href="mailto:amin.nikhil@outlook.com?subject=Java%20%2F%20Spring%20Boot%20project">Java
+                                        &amp; Spring Boot project</a></li>
+                                <li><a class="chip chip--light"
+                                        href="mailto:amin.nikhil@outlook.com?subject=GenAI%20%2F%20Claude%20build">GenAI
+                                        &amp; Claude build</a></li>
+                                <li><a class="chip chip--light"
+                                        href="mailto:amin.nikhil@outlook.com?subject=Job%20opportunity">Job
+                                        opportunity</a></li>
+                                <li><a class="chip chip--light"
+                                        href="mailto:amin.nikhil@outlook.com?subject=Sketch%20commission">Sketch
+                                        commission</a></li>
+                                <li><a class="chip chip--light"
+                                        href="mailto:amin.nikhil@outlook.com?subject=Hello%20from%20your%20website">Just
+                                        saying hi</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Everywhere else -->
+                    <div class="contact__side">
+                        <p class="contact__eyebrow mono" id="channels-label">Or find me here</p>
+                        <ul class="channels" aria-labelledby="channels-label">
+                            <li data-reveal>
+                                <a class="channel" href="tel:+918123044768">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                                    <span class="channel__label">Phone</span>
+                                    <span class="channel__value">+91 81230 44768</span>
+                                </a>
+                            </li>
+                            <li data-reveal>
+                                <a class="channel" href="https://linkedin.com/in/nikhilamin073" target="_blank"
+                                    rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg>
+                                    <span class="channel__label">LinkedIn</span>
+                                    <span class="channel__value">in/nikhilamin073</span>
+                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li data-reveal>
+                                <a class="channel" href="https://github.com/nikhil-amin" target="_blank"
+                                    rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                    <span class="channel__label">GitHub</span>
+                                    <span class="channel__value">nikhil-amin</span>
+                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li data-reveal>
+                                <a class="channel" href="https://medium.com/@aminnikhil073" target="_blank"
+                                    rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-medium" /></svg>
+                                    <span class="channel__label">Medium</span>
+                                    <span class="channel__value">@aminnikhil073</span>
+                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li data-reveal>
+                                <a class="channel" href="https://www.credly.com/users/nikhil-amin-073"
+                                    target="_blank" rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-award" /></svg>
+                                    <span class="channel__label">Credly</span>
+                                    <span class="channel__value">nikhil-amin-073</span>
+                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                            <li data-reveal>
+                                <a class="channel" href="https://twitter.com/nikhilamin073" target="_blank"
+                                    rel="noopener">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-x" /></svg>
+                                    <span class="channel__label">X</span>
+                                    <span class="channel__value">@nikhilamin073</span>
+                                    <span class="visually-hidden"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== Colophon ===================== -->
+    <footer class="colophon">
+        <div class="container colophon__inner">
+            <ul class="social" aria-label="Social profiles">
+                <li><a href="https://linkedin.com/in/nikhilamin073" target="_blank" rel="noopener"
+                        aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true">
+                            <use href="#i-linkedin" />
+                        </svg></a></li>
+                <li><a href="https://github.com/nikhil-amin" target="_blank" rel="noopener"
+                        aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true">
+                            <use href="#i-github" />
+                        </svg></a></li>
+                <li><a href="https://twitter.com/nikhilamin073" target="_blank" rel="noopener"
+                        aria-label="X, formerly Twitter (opens in a new tab)"><svg class="icon" aria-hidden="true">
+                            <use href="#i-x" />
+                        </svg></a></li>
+            </ul>
+            <p class="colophon__note">&copy; 2026 Nikhil Amin. All rights reserved.</p>
+            <p class="colophon__note mono">Set in Fraunces, Inter &amp; JetBrains Mono · Hand-built for GitHub Pages
+            </p>
+            <a class="colophon__top" href="#home">Back to top ↑</a>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <dialog id="lightbox" class="lightbox" aria-label="Artwork viewer">
+        <div class="lightbox__inner">
+            <div class="lightbox__bar">
+                <span class="lightbox__count mono" aria-live="polite"></span>
+                <button class="icon-btn" type="button" data-lb-close aria-label="Close">
+                    <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+                </button>
+            </div>
+            <figure class="lightbox__figure">
+                <img class="lightbox__img" alt="" />
+                <figcaption class="lightbox__caption">
+                    <a class="lightbox__original link-arrow" href="#" target="_blank" rel="noopener">Open
+                        original<span class="visually-hidden"> (opens in a new tab)</span><svg class="icon"
+                            aria-hidden="true">
+                            <use href="#i-arrow-up-right" />
+                        </svg></a>
+                </figcaption>
+            </figure>
+            <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev
+                aria-label="Previous artwork">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+            </button>
+            <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lb-next
+                aria-label="Next artwork">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Screen-reader announcements for dynamic updates -->
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 </body>
 
 </html>
