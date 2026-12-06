@@ -1,51 +1,72 @@
 /**
- * Certificates module
+ * Certificates — a sheet of "stamps", each showing the official badge artwork
+ * (or a numbered seal when there is none).
+ * Newest first; any undated entry is listed ahead of the dated ones.
  */
-(function ($) {
-    // Get dependencies
-    const { $nav_links } = window.navigation || {};
-    const { formatDate } = window.utils || {};
+import { qs, el, icon, formatDate, pad } from '../utils/dom.js';
+import { certificates, credlyBadgeUrl } from '../data/certificates.js';
 
-    // Load certificates from JS file
-    function loadCertificates() {
-        const container = $('#certificates-container');
-        container.empty(); // Clear loading message
+const KIND_LABEL = { certification: 'Certification', badge: 'Skill badge' };
+const BADGE_DIR = 'assets/badges/';
 
-        // Ensure certificatesData is available
-        if (!window.certificatesData || !window.certificatesData.certificates) {
-            container.html('<p>Error loading certificates. Please try again later.</p>');
-            return;
-        }
+function byNewest(a, b) {
+  if (!a.issueDate || !b.issueDate) return (a.issueDate ? 1 : 0) - (b.issueDate ? 1 : 0);
+  return b.issueDate.localeCompare(a.issueDate);
+}
 
-        // Sort certificates by issue date (newest first)
-        const sortedCertificates = [...window.certificatesData.certificates].sort((a, b) => {
-            return new Date(b.issueDate) - new Date(a.issueDate);
-        });
+function media(cert, number) {
+  if (cert.image) {
+    const { src, w, h } = cert.image;
+    return el('div', { class: `badge__media${w > h ? ' badge__media--wide' : ''}` },
+      el('img', {
+        src: BADGE_DIR + src,
+        alt: `${cert.issuer} ${cert.title} badge`,
+        width: w,
+        height: h,
+        loading: 'lazy',
+        decoding: 'async',
+      })
+    );
+  }
+  return el('div', { class: 'badge__seal', 'aria-hidden': 'true' },
+    el('span', { class: 'badge__seal-no', text: pad(number) }),
+    el('span', { class: 'badge__seal-label', text: KIND_LABEL[cert.kind] || KIND_LABEL.badge })
+  );
+}
 
-        // Create and append certificate cards to the container
-        sortedCertificates.forEach(certificate => {
-            const certificateCard = $(`
-                <div class="certificate-card">
-                    <div class="certificate-content">
-                        <span class="certificate-issuer">${certificate.issuer}</span>
-                        <h3 class="certificate-title">${certificate.title}</h3>
-                        <div class="certificate-date">${formatDate(certificate.issueDate)}</div>
-                        <p class="certificate-description">${certificate.description}</p>
-                        <a href="${certificate.url}" class="certificate-link" target="_blank">View Certificate</a>
-                    </div>
-                </div>
-            `);
+export function initCertificates() {
+  const root = qs('#certificates-list');
+  if (!root) return;
 
-            container.append(certificateCard);
-        });
-    }
+  const sorted = [...certificates].sort(byNewest);
 
-    // Load certificates immediately on script execution
-    loadCertificates();
-
-    // Export module functions
-    window.certificatesModule = {
-        loadCertificates
-    };
-
-})(jQuery);
+  root.replaceChildren(
+    ...sorted.map((cert, i) =>
+      el('li', { class: 'badge' },
+        media(cert, sorted.length - i),
+        el('p', { class: 'badge__issuer' },
+          cert.issuer,
+          el('span', { class: 'badge__kind', text: ` · ${KIND_LABEL[cert.kind] || KIND_LABEL.badge}` })
+        ),
+        el('h3', { class: 'badge__title', text: cert.title }),
+        cert.issueDate
+          ? el('p', { class: 'badge__date' },
+              'Issued ', el('time', { datetime: cert.issueDate, text: formatDate(cert.issueDate) }))
+          : null,
+        el('p', { class: 'badge__desc', text: cert.description }),
+        cert.credly
+          ? el('a', {
+              class: 'link-arrow badge__link',
+              href: credlyBadgeUrl(cert.credly),
+              target: '_blank',
+              rel: 'noopener',
+            },
+              'Verify on Credly',
+              el('span', { class: 'visually-hidden', text: `: ${cert.title} (opens in a new tab)` }),
+              icon('arrow-up-right')
+            )
+          : null
+      )
+    )
+  );
+}
