@@ -1445,7 +1445,6 @@
     color: #CFCBC0;
     transition: transform 0.2s var(--ease), color 0.2s;
   }
-  .channel[href^="tel:"]::after { content: "→"; }
   .channel .icon { grid-area: icon; width: 1.4rem; height: 1.4rem; color: #F08A73; }
   .channel__label {
     grid-area: label;

@@ -2,7 +2,7 @@
  * Contact section:
  *  - "Copy address" buttons ([data-copy]) with visible + screen-reader feedback
  *  - live local time in Bengaluru ([data-local-time]), so visitors know
- *    whether it's a good moment to call
+ *    when to expect a reply
  */
 import { qsa, announce } from '../utils/dom.js';
 
