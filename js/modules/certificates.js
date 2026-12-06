@@ -6,7 +6,7 @@
 import { qs, el, icon, formatDate, pad } from '../utils/dom.js';
 import { certificates, credlyBadgeUrl } from '../data/certificates.js';
 
-const KIND_LABEL = { certification: 'Certification', badge: 'Skill badge' };
+const KIND_LABEL = { certification: 'Certification', programme: 'Programme', badge: 'Skill badge' };
 const BADGE_DIR = 'assets/badges/';
 
 function byNewest(a, b) {
@@ -34,6 +34,25 @@ function media(cert, number) {
   );
 }
 
+/** Skill badges earned within a programme, each with its own Credly link. */
+function includedBadges(cert) {
+  if (!cert.includes?.length) return null;
+  return el('div', { class: 'badge__includes' },
+    el('p', { class: 'badge__includes-label', text: `Includes ${cert.includes.length} skill badges` }),
+    el('ul', { class: 'badge__includes-list' },
+      ...cert.includes.map((b) =>
+        el('li', {},
+          el('a', { href: credlyBadgeUrl(b.credly), target: '_blank', rel: 'noopener' },
+            b.title,
+            el('span', { class: 'visually-hidden', text: ' (verify on Credly, opens in a new tab)' }),
+            icon('arrow-up-right')
+          )
+        )
+      )
+    )
+  );
+}
+
 export function initCertificates() {
   const root = qs('#certificates-list');
   if (!root) return;
@@ -53,7 +72,11 @@ export function initCertificates() {
           ? el('p', { class: 'badge__date' },
               'Issued ', el('time', { datetime: cert.issueDate, text: formatDate(cert.issueDate) }))
           : null,
+        cert.credentialId
+          ? el('p', { class: 'badge__date badge__id' }, 'Credential ID ', el('span', { text: cert.credentialId }))
+          : null,
         el('p', { class: 'badge__desc', text: cert.description }),
+        includedBadges(cert),
         cert.credly
           ? el('a', {
               class: 'link-arrow badge__link',

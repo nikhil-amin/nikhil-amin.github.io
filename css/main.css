@@ -1339,6 +1339,37 @@
   .badge__date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); }
   .badge__desc { font-size: var(--step--1); color: var(--slate); flex-grow: 1; }
   .badge__link { align-self: flex-start; margin-top: 0.25rem; }
+  .badge__id span { overflow-wrap: anywhere; color: var(--ink); }
+
+  /* Seal cards: match the 7rem artwork box (+0.75rem gap) so titles line up across a row. */
+  .badge__seal { margin-block: 1.5rem 2.25rem; }
+
+  /* Skill badges earned within a programme. */
+  .badge__includes { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+  .badge__includes-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.25rem;
+  }
+  .badge__includes-list a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 1.5rem; /* 24px target (WCAG 2.2 AA) */
+    padding-block: 0.3rem;
+    font-size: var(--step--1);
+    line-height: 1.35;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: 0.18em;
+  }
+  .badge__includes-list a:hover { color: var(--vermilion-ink); text-decoration-color: currentColor; }
+  .badge__includes-list .icon { flex: none; width: 0.85em; height: 0.85em; color: var(--vermilion-ink); }
 
   @media (min-width: 37.5em) {
     .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
