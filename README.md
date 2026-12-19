@@ -4,7 +4,7 @@ The personal website and portfolio of **Nikhil Amin**, a Senior Java Full Stack 
 
 **Live site: [nikhilamin.com](https://nikhilamin.com)**
 
-It covers my experience and skills, my artworks, my writing (including the *Jai Veeru Java Adventures* series on Medium), my certificates and badges, and how to get in touch. My résumé can be downloaded from the site.
+It covers my projects (the live apps CookNote, Food Exploria and Notes by Nerds, selected GitHub repos and Tactical Hacker), my experience and skills, my artworks, my writing (including the *Jai Veeru Java Adventures* series on Medium), my certificates and badges, and how to get in touch. My résumé can be downloaded from the site.
 
 ## Tech stack
 
@@ -55,6 +55,7 @@ Most updates only touch the data files in `js/data/`:
 
 - **Artworks:** add `{ file, w, h }` to `js/data/artworks.js`. `file` is the original image on ImageKit, and `w`/`h` are its proportions so the gallery can reserve space before it loads.
 - **Articles:** add an entry to `js/data/blogs.js` with its `series`, `date`, `title` and Medium `url`.
+- **Projects:** the cover's "Now live" dock, the live app cards and the "More on GitHub" repo cards are plain HTML in `index.html`. Star counts on the repo cards are typed in by hand, so update them there. Each app's icon colour is a token in `css/main.css` (`--app-cooknote` and so on), taken from that app's own site.
 - **Certificates and badges:** add an entry to `js/data/certificates.js`, newest first, with an optional Credly id and badge image in `assets/badges/`.
 - **Résumé:** replace `assets/documents/Nikhil-Amin-Resume.pdf`, keeping the same file name.
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nikhil Amin — Senior Java Full Stack Developer &amp; AI Builder, Bengaluru</title>
     <meta name="description"
-        content="Nikhil Amin — Senior Java Full Stack Developer and AI builder in Bengaluru, India. Java 21, Spring Boot, Spring WebFlux, React, Kafka and AWS; GenAI with Claude, Gemini and Vertex AI. Also sketches and writes the Jai Veeru Java Adventures." />
+        content="Nikhil Amin — Senior Java Full Stack Developer and AI builder in Bengaluru, India. Java 21, Spring Boot, Spring WebFlux, React, Kafka and AWS; GenAI with Claude, Gemini and Vertex AI. Builds and runs live apps on AWS, and also sketches and writes the Jai Veeru Java Adventures." />
     <meta name="author" content="Nikhil Amin" />
     <meta name="theme-color" content="#F7F4EC" />
     <link rel="canonical" href="https://nikhilamin.com/" />
@@ -39,9 +39,9 @@
         imagesizes="(min-width: 56.25em) 22rem, 78vw" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-    <link rel="stylesheet" href="css/main.css?v=15" />
+    <link rel="stylesheet" href="css/main.css?v=18" />
 
-    <script type="module" src="js/main.js?v=11"></script>
+    <script type="module" src="js/main.js?v=12"></script>
 </head>
 
 <body>
@@ -157,13 +157,14 @@
             <nav id="site-nav" class="site-nav" aria-label="Primary">
                 <ol class="site-nav__list">
                     <li><a href="#about"><span class="site-nav__num" aria-hidden="true">01</span>About</a></li>
-                    <li><a href="#experience"><span class="site-nav__num" aria-hidden="true">02</span>Experience</a>
+                    <li><a href="#projects"><span class="site-nav__num" aria-hidden="true">02</span>Projects</a></li>
+                    <li><a href="#experience"><span class="site-nav__num" aria-hidden="true">03</span>Experience</a>
                     </li>
-                    <li><a href="#artworks"><span class="site-nav__num" aria-hidden="true">03</span>Artworks</a></li>
-                    <li><a href="#blogs"><span class="site-nav__num" aria-hidden="true">04</span>Writing</a></li>
-                    <li><a href="#certificates"><span class="site-nav__num" aria-hidden="true">05</span>Certificates</a>
+                    <li><a href="#artworks"><span class="site-nav__num" aria-hidden="true">04</span>Artworks</a></li>
+                    <li><a href="#blogs"><span class="site-nav__num" aria-hidden="true">05</span>Writing</a></li>
+                    <li><a href="#certificates"><span class="site-nav__num" aria-hidden="true">06</span>Certificates</a>
                     </li>
-                    <li><a href="#contact"><span class="site-nav__num" aria-hidden="true">06</span>Contact</a></li>
+                    <li><a href="#contact"><span class="site-nav__num" aria-hidden="true">07</span>Contact</a></li>
                 </ol>
             </nav>
         </div>
@@ -222,20 +223,38 @@
                     <figcaption class="fig-caption">Fig. 01 — The person behind the code.</figcaption>
                 </figure>
 
-                <!-- Spotlight: Jai Veeru -->
-                <aside class="spotlight" aria-labelledby="spotlight-title" data-reveal>
-                    <p class="spotlight__label">Featured series</p>
-                    <h2 id="spotlight-title" class="spotlight__title">Jai Veeru <em>Java Adventures</em></h2>
-                    <p class="spotlight__dek">A 16-chapter story series on Medium: Jai and Veeru take on
-                        phantom threads, singleton paradoxes, circuit breakers and the Log4j curse.</p>
-                    <div class="spotlight__actions">
-                        <a class="btn btn--small btn--primary"
-                            href="https://medium.com/@aminnikhil073/chapter-1-the-tale-of-two-threads-7e91d437e90d"
-                            target="_blank" rel="noopener">Start at Chapter 1<span class="visually-hidden"> (opens
-                                Medium in a new tab)</span>
-                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
-                        <a class="btn btn--small" href="#blogs" data-writing-filter="jai-veeru">All 16 chapters</a>
-                    </div>
+                <!-- Dock: live apps -->
+                <aside class="dock" aria-labelledby="dock-title" data-reveal>
+                    <p class="dock__label"><span class="live-dot" aria-hidden="true"></span>Now live</p>
+                    <h2 id="dock-title" class="dock__title">Three apps, <em>in production</em></h2>
+                    <ul class="dock__apps">
+                        <li>
+                            <a class="app" href="https://cooknote.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--cooknote" aria-hidden="true">Cn</span>
+                                <span class="app__name">CookNote</span>
+                                <span class="app__what">AI recipe notebook</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app" href="https://foodexploria.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--foodexploria" aria-hidden="true">Fe</span>
+                                <span class="app__name">Food Exploria</span>
+                                <span class="app__what">Food ordering</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app" href="https://notesbynerds.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--notesbynerds" aria-hidden="true">Nn</span>
+                                <span class="app__name">Notes by Nerds</span>
+                                <span class="app__what">Student notes market</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <a class="link-arrow dock__more" href="#projects">How they’re built
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a>
                 </aside>
 
                 <!-- In this issue (table of contents) -->
@@ -243,16 +262,18 @@
                     <p class="toc__label">In this issue</p>
                     <ol class="toc__list">
                         <li><a href="#about"><span>01</span> About me</a></li>
-                        <li><a href="#experience"><span>02</span> Experience &amp; skills</a></li>
-                        <li><a href="#artworks"><span>03</span> Artworks</a></li>
-                        <li><a href="#blogs"><span>04</span> Writing</a></li>
-                        <li><a href="#certificates"><span>05</span> Certificates</a></li>
-                        <li><a href="#contact"><span>06</span> Contact</a></li>
+                        <li><a href="#projects"><span>02</span> Projects</a></li>
+                        <li><a href="#experience"><span>03</span> Experience &amp; skills</a></li>
+                        <li><a href="#artworks"><span>04</span> Artworks</a></li>
+                        <li><a href="#blogs"><span>05</span> Writing</a></li>
+                        <li><a href="#certificates"><span>06</span> Certificates</a></li>
+                        <li><a href="#contact"><span>07</span> Contact</a></li>
                         <li class="toc__supplement">
                             <a href="https://tacticalhacker.github.io/" target="_blank" rel="noopener">
-                                <span>Suppl.</span> Side projects
+                                <span>Suppl.</span> Tactical Hacker
+                                <svg class="icon toc__out" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
                                 <svg class="toc__th" viewBox="14 10 194 124" aria-hidden="true"><use href="#i-tactical" /></svg>
-                                <span class="visually-hidden">at Tactical Hacker (opens in a new tab)</span>
+                                <span class="visually-hidden">, my side projects (opens in a new tab)</span>
                             </a>
                         </li>
                     </ol>
@@ -315,11 +336,258 @@
             </div>
         </section>
 
-        <!-- ===================== 02 Experience & Skills ===================== -->
-        <section id="experience" class="section section--linen" aria-labelledby="experience-title">
+        <!-- ===================== 02 Projects ===================== -->
+        <section id="projects" class="section section--linen" aria-labelledby="projects-title">
             <div class="container">
                 <header class="section-head" data-reveal>
                     <p class="section-head__num">§ 02</p>
+                    <h2 id="projects-title" class="section-head__title">Things I’ve <em>built</em></h2>
+                    <p class="section-head__dek">Three apps live on AWS, a shelf of repos from college to now, and
+                        the side projects I build in public at Tactical Hacker.</p>
+                </header>
+
+                <h3 class="subhead" data-reveal>Live in production · every merge that passes CI deploys itself</h3>
+                <ul class="projects" aria-label="Live projects">
+                    <li class="project" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--cooknote" aria-hidden="true">Cn</span>
+                            <div>
+                                <h3 class="project__name">CookNote</h3>
+                                <p class="project__host mono">cooknote.nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">A recipe notebook. Write a recipe in your own words and an AI
+                            model turns it into a structured recipe you can edit, publish and share.</p>
+                        <p class="project__note"><span class="project__year mono">2026</span> Built from scratch.
+                            Spring AI runs the analysis, with a monthly budget and daily per-user limits on AI
+                            cost.</p>
+                        <ul class="tag-row" aria-label="CookNote tech stack">
+                            <li class="tag">Java 25</li>
+                            <li class="tag">Spring Boot 4</li>
+                            <li class="tag">Spring AI</li>
+                            <li class="tag">React</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">AWS Lightsail</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://cooknote.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> CookNote
+                                    (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/cooknote"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for CookNote on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+
+                    <li class="project" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--foodexploria" aria-hidden="true">Fe</span>
+                            <div>
+                                <h3 class="project__name">Food Exploria</h3>
+                                <p class="project__host mono">foodexploria.nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">Online food ordering. Customers order from local restaurants;
+                            restaurant managers run their menus and orders.</p>
+                        <p class="project__note"><span class="project__year mono">2017 → 2026</span> A PHP and
+                            MySQL college project, rebuilt with every feature kept and the security holes fixed:
+                            hashed passwords, bound queries and server-side pricing.</p>
+                        <ul class="tag-row" aria-label="Food Exploria tech stack">
+                            <li class="tag">Java 25</li>
+                            <li class="tag">Spring Boot 4</li>
+                            <li class="tag">React 19</li>
+                            <li class="tag">PostgreSQL</li>
+                            <li class="tag">Docker</li>
+                            <li class="tag">AWS Lightsail</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://foodexploria.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> Food
+                                    Exploria (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/FoodExploria"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for Food Exploria on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+
+                    <li class="project" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--notesbynerds" aria-hidden="true">Nn</span>
+                            <div>
+                                <h3 class="project__name">Notes by Nerds</h3>
+                                <p class="project__host mono">notesbynerds.nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">A marketplace where students sell, lend or donate their old class
+                            notes and textbooks to juniors.</p>
+                        <p class="project__note"><span class="project__year mono">2018 → 2026</span> A MEAN-stack
+                            college mini project, rebuilt on current versions and run serverless on AWS Lambda,
+                            with the infrastructure written in the AWS CDK.</p>
+                        <ul class="tag-row" aria-label="Notes by Nerds tech stack">
+                            <li class="tag">Angular 22</li>
+                            <li class="tag">Node.js 22</li>
+                            <li class="tag">MongoDB</li>
+                            <li class="tag">AWS Lambda</li>
+                            <li class="tag">AWS CDK</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://notesbynerds.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> Notes by
+                                    Nerds (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/Notes-By-Nerds"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for Notes by Nerds on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 class="subhead subhead--spaced" data-reveal>More on GitHub · from college labs to Spring Boot</h3>
+                <ul class="repos" aria-label="Selected GitHub repositories">
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/Template_Java" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">Template_Java</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">A starting point for a Spring Boot backend: the setup I start my Java services from.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--java" aria-hidden="true"></span>Java</span>
+                                    <span>Spring Boot</span>
+                                    <span>2025</span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/Automated-Traffic-Control" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">Automated-Traffic-Control</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">Sets traffic-light green times from how busy each lane looks on camera. A 2019 college project that runs again, with tests on every push.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--python" aria-hidden="true"></span>Python</span>
+                                    <span>OpenCV · PyQt5</span>
+                                    <span>2019 → 2026</span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/together-plan" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">together-plan</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">TogetherPlan: couples plan their wedding together with a shared checklist, a calendar and a countdown to the day.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--typescript" aria-hidden="true"></span>TypeScript</span>
+                                    <span>Next.js · Firebase</span>
+                                    <span>2025</span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/quickpoll-app" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">quickpoll-app</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">QuickPoll: real-time polls with live vote updates, and no sign-up needed to vote.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--javascript" aria-hidden="true"></span>JavaScript</span>
+                                    <span>Next.js · Appwrite</span>
+                                    <span>2025</span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/Patna-Car-Rental" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">Patna-Car-Rental</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">An online car rental system: list cars, book them and handle returns.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--php" aria-hidden="true"></span>PHP</span>
+                                    <span>MySQL · Bootstrap</span>
+                                    <span>2018</span>
+                                    <span class="repo__stars"><span aria-hidden="true">★</span> 21<span class="visually-hidden"> stars</span></span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                    <li data-reveal>
+                        <a class="repo" href="https://github.com/nikhil-amin/Chat-Room" target="_blank" rel="noopener">
+                            <span class="repo__top">
+                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
+                                <span class="repo__name">Chat-Room</span>
+                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                            </span>
+                            <span class="repo__dek">A real-time chat room built with PHP, PDO and AJAX.</span>
+                            <span class="repo__meta">
+                                <span class="repo__lang"><span class="lang-dot lang-dot--php" aria-hidden="true"></span>PHP</span>
+                                    <span>MySQL · AJAX</span>
+                                    <span>2018</span>
+                                    <span class="repo__stars"><span aria-hidden="true">★</span> 8<span class="visually-hidden"> stars</span></span>
+                            </span>
+                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="elsewhere">
+                    <a class="elsewhere__card elsewhere__card--github" href="https://github.com/nikhil-amin?tab=repositories"
+                        target="_blank" rel="noopener" data-reveal>
+                        <svg class="elsewhere__logo" aria-hidden="true"><use href="#i-github" /></svg>
+                        <span class="elsewhere__eyebrow">Everything else</span>
+                        <span class="elsewhere__title">All my repositories</span>
+                        <span class="elsewhere__dek">College lab programs, experiments and contributions, from 2017
+                            to now.</span>
+                        <span class="elsewhere__cta">github.com/nikhil-amin
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+                        <span class="visually-hidden">(opens GitHub in a new tab)</span>
+                    </a>
+                    <a class="elsewhere__card elsewhere__card--th" href="https://tacticalhacker.github.io/"
+                        target="_blank" rel="noopener" data-reveal>
+                        <svg class="elsewhere__logo elsewhere__logo--th" viewBox="14 10 194 124" aria-hidden="true"><use href="#i-tactical" /></svg>
+                        <span class="elsewhere__eyebrow">Side projects · est. 2017</span>
+                        <span class="elsewhere__title">Tactical Hacker</span>
+                        <span class="elsewhere__dek">A side-project studio I run with a fellow engineer. Together we build
+                            in public: apps like SquadFit, starter templates for Spring Boot and Node, the Scribes
+                            library and a YouTube channel.</span>
+                        <span class="elsewhere__cta">tacticalhacker.github.io
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></span>
+                        <span class="visually-hidden">(opens in a new tab)</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== 03 Experience & Skills ===================== -->
+        <section id="experience" class="section" aria-labelledby="experience-title">
+            <div class="container">
+                <header class="section-head" data-reveal>
+                    <p class="section-head__num">§ 03</p>
                     <h2 id="experience-title" class="section-head__title">Experience <em>&amp; skills</em></h2>
                     <p class="section-head__dek"><span data-years-since="2019">7+</span> years building
                         scalable, production-grade, observable systems.</p>
@@ -575,11 +843,11 @@
             </div>
         </section>
 
-        <!-- ===================== 03 Artworks ===================== -->
-        <section id="artworks" class="section" aria-labelledby="artworks-title">
+        <!-- ===================== 04 Artworks ===================== -->
+        <section id="artworks" class="section section--linen" aria-labelledby="artworks-title">
             <div class="container">
                 <header class="section-head" data-reveal>
-                    <p class="section-head__num">§ 03</p>
+                    <p class="section-head__num">§ 04</p>
                     <h2 id="artworks-title" class="section-head__title">Art<em>works</em></h2>
                     <p class="section-head__dek">Not just a developer — an artist at heart. A curated collection of my
                         hand-drawn sketches and digital creations.</p>
@@ -601,22 +869,32 @@
             </div>
         </section>
 
-        <!-- ===================== 04 Writing ===================== -->
-        <section id="blogs" class="section section--linen" aria-labelledby="blogs-title">
+        <!-- ===================== 05 Writing ===================== -->
+        <section id="blogs" class="section" aria-labelledby="blogs-title">
             <div class="container">
                 <header class="section-head" data-reveal>
-                    <p class="section-head__num">§ 04</p>
+                    <p class="section-head__num">§ 05</p>
                     <h2 id="blogs-title" class="section-head__title">What I’ve been <em>writing</em></h2>
-                    <p class="section-head__dek">Technical insights, adventures in coding, and lessons learned from
-                        real-world projects — published on Medium.</p>
+                    <p class="section-head__dek">Two series on Medium: Java concepts told as stories, and notes
+                        from building with GenAI on Google Cloud.</p>
                 </header>
 
-                <div class="toolbar">
-                    <div id="writing-filters" class="chip-row" role="group" aria-label="Filter articles by series">
+                <ul id="writing-series" class="series-grid" aria-label="Series"></ul>
+
+                <div class="archive">
+                    <button id="writing-toggle" class="btn" type="button" aria-expanded="false"
+                        aria-controls="writing-archive" hidden>
+                        <span data-toggle-label>Browse all articles</span>
+                        <svg class="icon archive__chevron" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                    </button>
+                    <div id="writing-archive" class="archive__panel" hidden>
+                        <div class="toolbar">
+                            <div id="writing-filters" class="chip-row" role="group"
+                                aria-label="Filter articles by series"></div>
+                        </div>
+                        <ol id="writing-list" class="entries" aria-label="Articles"></ol>
                     </div>
                 </div>
-
-                <ol id="writing-list" class="entries" aria-label="Articles"></ol>
 
                 <noscript>
                     <p class="noscript-note">Read all articles on
@@ -625,11 +903,11 @@
             </div>
         </section>
 
-        <!-- ===================== 05 Certificates ===================== -->
-        <section id="certificates" class="section" aria-labelledby="certificates-title">
+        <!-- ===================== 06 Certificates ===================== -->
+        <section id="certificates" class="section section--linen" aria-labelledby="certificates-title">
             <div class="container">
                 <header class="section-head" data-reveal>
-                    <p class="section-head__num">§ 05</p>
+                    <p class="section-head__num">§ 06</p>
                     <h2 id="certificates-title" class="section-head__title">Certificates <em>&amp; badges</em></h2>
                     <p class="section-head__dek">Professional certifications and skill badges from my continuous
                         learning journey.
@@ -646,11 +924,11 @@
             </div>
         </section>
 
-        <!-- ===================== 06 Contact ===================== -->
+        <!-- ===================== 07 Contact ===================== -->
         <section id="contact" class="section section--ink" aria-labelledby="contact-title">
             <div class="container">
                 <header class="section-head" data-reveal>
-                    <p class="section-head__num">§ 06</p>
+                    <p class="section-head__num">§ 07</p>
                     <h2 id="contact-title" class="section-head__title">Get in <em>touch</em></h2>
                     <p class="section-head__dek">Have a Java project, a GenAI idea, a role, or a sketch commission in mind?
                         Drop me a line.</p>
