@@ -8,8 +8,14 @@
 const MEDIUM = 'https://medium.com/@aminnikhil073/';
 
 export const blogSeries = [
-  { key: 'ai-cloud', label: 'AI & Cloud', short: 'AI' },
-  { key: 'jai-veeru', label: 'Jai Veeru Java Adventures', short: 'Ch.' },
+  {
+    key: 'jai-veeru', label: 'Jai Veeru Java Adventures', short: 'Ch.', unit: 'chapters',
+    dek: 'Jai and Veeru take on phantom threads, singleton paradoxes, circuit breakers and the Log4j curse.',
+  },
+  {
+    key: 'ai-cloud', label: 'AI & Cloud', short: 'AI', unit: 'articles',
+    dek: 'Notes from building with Gemini, Imagen, Vertex AI and multimodal RAG on Google Cloud.',
+  },
 ];
 
 export const blogs = [

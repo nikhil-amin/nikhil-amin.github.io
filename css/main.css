@@ -39,6 +39,14 @@
     --sage-tint: #E3E6DC;
     --rule: rgb(20 20 19 / 0.16);
     --rule-strong: rgb(20 20 19 / 0.85);
+    --live: #10B981;           /* "live" dot, shared with the Tactical Hacker mark */
+    --live-ink: #0B7A55;       /* small "Live" text on paper (AA) */
+
+    /* App icons: each app's own brand colour, taken from its live site */
+    --app-cooknote: #D9A21B;      /* CookNote "turmeric" */
+    --app-foodexploria: #FF705D;  /* Food Exploria "coral" */
+    --app-notesbynerds: #1D6B3F;  /* Notes by Nerds brand green */
+    --th-orange: #F97316;         /* Tactical Hacker mark */
 
     /* Type */
     --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -190,7 +198,7 @@
   /* ---- Kicker / labels ---- */
   .kicker,
   .section-head__num,
-  .spotlight__label,
+  .dock__label,
   .toc__label,
   .subhead {
     font-family: var(--font-mono);
@@ -299,6 +307,76 @@
 
   .tag--plain { background: transparent; border-style: dashed; }
   .tag--jai-veeru { background: #F6DFD9; border-color: rgb(169 52 34 / 0.4); color: var(--vermilion-ink); }
+
+  /* ---- App icons (monogram tiles in each app's brand colour) ---- */
+  .app-icon {
+    --size: 4.25rem;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--size);
+    height: var(--size);
+    border: 1.5px solid var(--ink);
+    border-radius: 24%;
+    background: var(--app-bg, var(--ink));
+    color: var(--app-fg, var(--paper));
+    box-shadow: 3px 3px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: calc(var(--size) * 0.44);
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variation-settings: "SOFT" 50, "WONK" 1;
+    transition: transform 0.25s var(--ease), rotate 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .app-icon--cooknote { --app-bg: var(--app-cooknote); --app-fg: var(--ink); }
+  .app-icon--foodexploria { --app-bg: var(--app-foodexploria); --app-fg: var(--ink); }
+  .app-icon--notesbynerds { --app-bg: var(--app-notesbynerds); --app-fg: var(--paper); }
+
+  /* ---- "Live" indicator ---- */
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--live);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--live);
+      animation: live-pulse 2s var(--ease) infinite;
+    }
+  }
+  @keyframes live-pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3em 0.7em;
+    border: 1px solid rgb(11 122 85 / 0.45);
+    border-radius: 999px;
+    background: #E2F2E9;
+    color: var(--live-ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
 
   /* ---- Filter chips (interactive toggle buttons) ---- */
   .chip-row {
@@ -620,7 +698,7 @@
     grid-template-areas:
       "text"
       "portrait"
-      "spotlight"
+      "dock"
       "toc";
   }
 
@@ -715,10 +793,9 @@
 
   .cover__portrait .fig-caption { text-align: center; max-width: 22rem; }
 
-  /* Spotlight */
-  .spotlight {
-    grid-area: spotlight;
-    position: relative;
+  /* Dock: live apps (replaces the old "Featured series" spotlight) */
+  .dock {
+    grid-area: dock;
     display: grid;
     gap: 0.75rem;
     padding: clamp(1.25rem, 4vw, 2rem);
@@ -727,23 +804,86 @@
     box-shadow: 6px 6px 0 var(--vermilion);
   }
 
-  .spotlight__label { color: var(--vermilion-ink); }
+  .dock__label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--vermilion-ink);
+  }
 
-  .spotlight__title {
+  .dock__title {
     font-size: var(--step-3);
     font-weight: 700;
   }
 
-  .spotlight__title em { font-weight: 400; display: block; }
+  .dock__title em { font-weight: 400; display: block; }
 
-  .spotlight__dek { color: var(--slate); }
-
-  .spotlight__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 0.25rem;
+  .dock__apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
   }
+
+  .app {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 0.5rem 0.15rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .app .app-icon { margin-bottom: 0.35rem; }
+
+  /* A small green "live" light on each dock icon */
+  .app .app-icon::after {
+    content: "";
+    position: absolute;
+    top: -0.35rem;
+    right: -0.35rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 50%;
+    background: var(--live);
+    border: 2px solid var(--linen);
+  }
+
+  /* Pinned slightly askew, like prints on a board */
+  .dock__apps li:nth-child(1) .app-icon { rotate: -3deg; }
+  .dock__apps li:nth-child(2) .app-icon { rotate: 2deg; }
+  .dock__apps li:nth-child(3) .app-icon { rotate: -1.5deg; }
+
+  .app__name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1.5px;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .app__what {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    line-height: 1.35;
+    color: var(--slate);
+  }
+
+  .app:hover { color: var(--ink); }
+  .app:hover .app-icon {
+    rotate: -6deg;
+    transform: translate(-2px, -3px) scale(1.06);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .app:hover .app__name { text-decoration-color: var(--vermilion); }
+
+  .dock__more { justify-self: start; }
 
   /* Table of contents */
   .toc { grid-area: toc; }
@@ -774,6 +914,8 @@
   /* Supplement: outbound link to Tactical Hacker */
   .toc__supplement a { border-bottom-style: dashed; font-style: italic; }
   .toc__supplement span { font-style: normal; }
+  .toc__out { width: 0.8em; height: 0.8em; color: var(--slate); transition: transform 0.2s var(--ease), color 0.2s; }
+  .toc__supplement a:hover .toc__out { color: var(--vermilion); transform: translate(2px, -2px); }
   .toc__th {
     width: 2rem;
     height: auto;
@@ -789,8 +931,8 @@
       grid-template-columns: 1fr 1fr;
       grid-template-areas:
         "text text"
-        "portrait spotlight"
-        "portrait toc";
+        "portrait toc"
+        "dock dock";
       align-items: start;
     }
     .cover__portrait { margin: 0; }
@@ -801,7 +943,7 @@
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       grid-template-areas:
         "text portrait"
-        "spotlight toc";
+        "dock toc";
       column-gap: clamp(2.5rem, 5vw, 5rem);
       row-gap: clamp(3rem, 6vw, 5rem);
     }
@@ -897,6 +1039,265 @@
 
   @media (min-width: 56.25em) {
     .about { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  }
+
+  /* ================= Projects ================= */
+  .projects {
+    display: grid;
+    gap: clamp(2rem, 4vw, 2.5rem);
+  }
+
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.25rem, 3.5vw, 1.75rem);
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    box-shadow: var(--shadow-hard);
+  }
+
+  /* "Live" tab sits on the card's top edge */
+  .project .status {
+    position: absolute;
+    top: 0;
+    right: 1.25rem;
+    translate: 0 -50%;
+  }
+
+  .project__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .project__head > div { min-width: 0; }
+  .project__head .app-icon { --size: 3.5rem; rotate: -3deg; }
+
+  .project__name {
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .project__host {
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--slate);
+    overflow-wrap: anywhere;
+  }
+
+  .project__note {
+    padding: 0.75rem 0.9rem;
+    border-left: 3px solid var(--vermilion);
+    background: var(--linen);
+    color: var(--slate);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  .project__year {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--vermilion-ink);
+  }
+
+  .project .tag-row { margin-top: auto; }
+
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .subhead--spaced { margin-top: clamp(3.5rem, 7vw, 5rem); }
+
+  /* More on GitHub: compact repo cards, the whole card is the link */
+  .repos {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .repos > li { display: grid; }
+
+  .repo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--paper);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .repo__top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .repo__gh { color: var(--slate); }
+
+  .repo__name {
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .repo__arrow {
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: auto;
+    color: var(--slate);
+    transition: transform 0.2s var(--ease), color 0.2s;
+  }
+
+  .repo__dek {
+    color: var(--slate);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  .repo__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1rem;
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px dashed var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--slate);
+  }
+
+  .repo__lang { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ink); }
+
+  .repo__stars { color: var(--ink); }
+
+  .lang-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    border: 1px solid rgb(20 20 19 / 0.3);
+    background: var(--lang, var(--slate));
+  }
+  /* GitHub's own language colours */
+  .lang-dot--java { --lang: #B07219; }
+  .lang-dot--python { --lang: #3572A5; }
+  .lang-dot--typescript { --lang: #3178C6; }
+  .lang-dot--javascript { --lang: #F1E05A; }
+  .lang-dot--php { --lang: #4F5D95; }
+
+  .repo:hover {
+    color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-hard);
+  }
+  .repo:hover .repo__name { text-decoration-color: var(--vermilion); }
+  .repo:hover .repo__arrow { color: var(--vermilion); transform: translate(2px, -2px); }
+
+  /* Outbound: all of GitHub, and Tactical Hacker */
+  .elsewhere {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .elsewhere__card {
+    --accent: var(--ink);
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: clamp(1.25rem, 3.5vw, 1.75rem);
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--accent);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+
+  .elsewhere__card--th { --accent: var(--th-orange); }
+
+  .elsewhere__logo {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+  }
+
+  .elsewhere__logo--th {
+    width: 3.4rem;
+    height: auto;
+    aspect-ratio: 194 / 124;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .elsewhere__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vermilion-ink);
+  }
+
+  .elsewhere__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .elsewhere__dek { color: var(--slate); }
+
+  .elsewhere__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .elsewhere__cta .icon { width: 0.9em; height: 0.9em; transition: transform 0.2s var(--ease); }
+
+  .elsewhere__card:hover {
+    color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 9px 9px 0 var(--accent);
+  }
+  .elsewhere__card:hover .elsewhere__cta .icon { transform: translate(2px, -2px); }
+  .elsewhere__card--th:hover .elsewhere__logo--th { transform: rotate(-6deg) scale(1.08); }
+
+  @media (min-width: 37.5em) {
+    .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 56.25em) {
+    .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project__name { font-size: var(--step-1); }
+    .repos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .elsewhere { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* ================= Experience ================= */
@@ -1212,6 +1613,92 @@
     .lightbox__nav { bottom: auto; top: 50%; translate: 0 -50%; }
     .lightbox__nav--prev { left: var(--gutter); }
     .lightbox__nav--next { right: var(--gutter); }
+  }
+
+  /* ================= Writing: series cards ================= */
+  .series-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .series-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: clamp(1.25rem, 3.5vw, 1.75rem);
+    background: var(--linen);
+    border: 1.5px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--sage);
+  }
+
+  .series-card--jai-veeru { box-shadow: 6px 6px 0 var(--vermilion); }
+
+  .series-card__meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--vermilion-ink);
+  }
+
+  .series-card__title { font-size: var(--step-2); font-weight: 600; }
+
+  .series-card__dek { color: var(--slate); }
+
+  .series-card__list { border-top: 1px solid var(--rule-strong); }
+
+  .series-card__list a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-height: var(--tap);
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .series-card__num {
+    flex: none;
+    min-width: 3.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--vermilion-ink);
+  }
+
+  .series-card__name {
+    font-family: var(--font-display);
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 0.2s;
+  }
+
+  .series-card__list a:hover { color: var(--ink); }
+  .series-card__list a:hover .series-card__name { text-decoration-color: var(--vermilion); }
+
+  .series-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .archive {
+    display: grid;
+    justify-items: start;
+    gap: 1.75rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .archive__panel { width: 100%; }
+
+  .archive__chevron { transition: transform 0.25s var(--ease); }
+  .is-open .archive__chevron { transform: rotate(180deg); }
+
+  @media (min-width: 56.25em) {
+    .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   /* ================= Writing index ================= */
@@ -1637,7 +2124,7 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    .btn:hover, .art:hover, .channel:hover, .channel:hover::after, .link-arrow:hover .icon, .entry__link:hover .entry__arrow { transform: none !important; }
+    .btn:hover, .art:hover, .app:hover .app-icon, .repo:hover, .elsewhere__card:hover, .channel:hover, .channel:hover::after, .link-arrow:hover .icon, .entry__link:hover .entry__arrow { transform: none !important; }
   }
 
   @media print {
