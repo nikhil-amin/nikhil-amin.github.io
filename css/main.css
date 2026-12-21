@@ -1823,6 +1823,14 @@
     outline: 6px solid var(--linen);
   }
 
+  /* Everything but the included-badges list; stacks like the card itself */
+  .badge__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+  }
+
   .badge__seal {
     display: grid;
     place-items: center;
@@ -1915,6 +1923,23 @@
   }
   @media (min-width: 75em) {
     .badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* A programme card spans the row: details left, included badges right.
+       (At two columns the four cards already make two even rows, so it stays normal.) */
+    .badge--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+      padding: 1.75rem 2rem;
+    }
+    .badge--wide .badge__includes {
+      height: 100%;
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+      padding: 0 0 0 clamp(2rem, 4vw, 3.5rem);
+    }
   }
 
   /* ================= Contact (ink section) ================= */
