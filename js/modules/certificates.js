@@ -60,36 +60,41 @@ export function initCertificates() {
   const sorted = [...certificates].sort(byNewest);
 
   root.replaceChildren(
-    ...sorted.map((cert, i) =>
-      el('li', { class: 'badge' },
-        media(cert, sorted.length - i),
-        el('p', { class: 'badge__issuer' },
-          cert.issuer,
-          el('span', { class: 'badge__kind', text: ` · ${KIND_LABEL[cert.kind] || KIND_LABEL.badge}` })
+    ...sorted.map((cert, i) => {
+      // A programme with included skill badges gets a wide card: its details
+      // on one side and the included badges on the other (see .badge--wide).
+      const included = includedBadges(cert);
+      return el('li', { class: included ? 'badge badge--wide' : 'badge' },
+        el('div', { class: 'badge__main' },
+          media(cert, sorted.length - i),
+          el('p', { class: 'badge__issuer' },
+            cert.issuer,
+            el('span', { class: 'badge__kind', text: ` · ${KIND_LABEL[cert.kind] || KIND_LABEL.badge}` })
+          ),
+          el('h3', { class: 'badge__title', text: cert.title }),
+          cert.issueDate
+            ? el('p', { class: 'badge__date' },
+                'Issued ', el('time', { datetime: cert.issueDate, text: formatDate(cert.issueDate) }))
+            : null,
+          cert.credentialId
+            ? el('p', { class: 'badge__date badge__id' }, 'Credential ID ', el('span', { text: cert.credentialId }))
+            : null,
+          el('p', { class: 'badge__desc', text: cert.description }),
+          cert.credly
+            ? el('a', {
+                class: 'link-arrow badge__link',
+                href: credlyBadgeUrl(cert.credly),
+                target: '_blank',
+                rel: 'noopener',
+              },
+                'Verify on Credly',
+                el('span', { class: 'visually-hidden', text: `: ${cert.title} (opens in a new tab)` }),
+                icon('arrow-up-right')
+              )
+            : null
         ),
-        el('h3', { class: 'badge__title', text: cert.title }),
-        cert.issueDate
-          ? el('p', { class: 'badge__date' },
-              'Issued ', el('time', { datetime: cert.issueDate, text: formatDate(cert.issueDate) }))
-          : null,
-        cert.credentialId
-          ? el('p', { class: 'badge__date badge__id' }, 'Credential ID ', el('span', { text: cert.credentialId }))
-          : null,
-        el('p', { class: 'badge__desc', text: cert.description }),
-        includedBadges(cert),
-        cert.credly
-          ? el('a', {
-              class: 'link-arrow badge__link',
-              href: credlyBadgeUrl(cert.credly),
-              target: '_blank',
-              rel: 'noopener',
-            },
-              'Verify on Credly',
-              el('span', { class: 'visually-hidden', text: `: ${cert.title} (opens in a new tab)` }),
-              icon('arrow-up-right')
-            )
-          : null
-      )
-    )
+        included
+      );
+    })
   );
 }
