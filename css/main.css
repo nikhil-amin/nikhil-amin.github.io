@@ -334,10 +334,6 @@
     object-fit: cover;
     border-radius: calc(var(--size) * 0.24 - 1.5px);
   }
-
-  /* The mascot is tall and thin, so give it more of the tile's height */
-  .app-icon--notesbynerds img { height: 84%; }
-
   /* ---- "Live" indicator ---- */
   .live-dot {
     position: relative;
@@ -827,8 +823,11 @@
     margin-top: 0.5rem;
   }
 
-  /* Seven apps plus a "how they're built" tile: smaller icons on phones */
+  /* Seven apps plus a "how they're built" tile: smaller icons and names on phones,
+     so the longest single words (Exploria, QuickPoll) fit a quarter of a 360px screen */
   .dock__apps .app-icon { --size: 3.25rem; }
+  .dock__apps .app__name { font-size: clamp(0.8rem, 3.6vw, 0.95rem); }
+  .dock__apps .app__what { font-size: clamp(0.62rem, 2.8vw, 0.7rem); }
   @media (min-width: 37.5em) {
     .dock__apps .app-icon { --size: 4rem; }
   }
