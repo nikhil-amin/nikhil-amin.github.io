@@ -42,13 +42,6 @@
     --live: #10B981;           /* "live" dot, shared with the Tactical Hacker mark */
     --live-ink: #0B7A55;       /* small "Live" text on paper (AA) */
 
-    /* App icons: each app's own brand colour, taken from its live site */
-    --app-cooknote: #D9A21B;      /* CookNote "turmeric" */
-    --app-foodexploria: #FF705D;  /* Food Exploria "coral" */
-    --app-notesbynerds: #1D6B3F;  /* Notes by Nerds brand green */
-    --app-quickpoll: #2563EB;     /* QuickPoll blue */
-    --app-togetherplan: #E4677C;  /* TogetherPlan rose */
-    --app-wetrack: #14B87A;       /* WeTrack brand mint */
     --th-orange: #F97316;         /* Tactical Hacker mark */
 
     /* Type */
@@ -311,7 +304,7 @@
   .tag--plain { background: transparent; border-style: dashed; }
   .tag--jai-veeru { background: #F6DFD9; border-color: rgb(169 52 34 / 0.4); color: var(--vermilion-ink); }
 
-  /* ---- App icons (monogram tiles in each app's brand colour) ---- */
+  /* ---- App icons (each app's own logo on a light tile) ---- */
   .app-icon {
     --size: 4.25rem;
     position: relative;
@@ -322,27 +315,28 @@
     height: var(--size);
     border: 1.5px solid var(--ink);
     border-radius: 24%;
-    background: var(--app-bg, var(--ink));
-    color: var(--app-fg, var(--paper));
+    background: #fff;
+    color: var(--ink);
     box-shadow: 3px 3px 0 var(--ink);
-    font-family: var(--font-display);
-    font-size: calc(var(--size) * 0.44);
-    font-style: italic;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    font-variation-settings: "SOFT" 50, "WONK" 1;
     transition: transform 0.25s var(--ease), rotate 0.25s var(--ease), box-shadow 0.25s var(--ease);
   }
 
-  .app-icon--cooknote { --app-bg: var(--app-cooknote); --app-fg: var(--ink); }
-  .app-icon--foodexploria { --app-bg: var(--app-foodexploria); --app-fg: var(--ink); }
-  .app-icon--notesbynerds { --app-bg: var(--app-notesbynerds); --app-fg: var(--paper); }
-  .app-icon--quickpoll { --app-bg: var(--app-quickpoll); --app-fg: var(--paper); }
-  .app-icon--togetherplan { --app-bg: var(--app-togetherplan); --app-fg: var(--ink); }
-  /* Chat Room's own green sits too close to Notes by Nerds, so it takes the ink tile */
-  .app-icon--chatroom { --app-bg: var(--ink); --app-fg: var(--paper); }
-  .app-icon--wetrack { --app-bg: var(--app-wetrack); --app-fg: var(--ink); }
+  .app-icon img {
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+  }
+
+  /* Logos that are already a full square tile fill the icon edge to edge */
+  .app-icon--bleed img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--size) * 0.24 - 1.5px);
+  }
+
+  /* The mascot is tall and thin, so give it more of the tile's height */
+  .app-icon--notesbynerds img { height: 84%; }
 
   /* ---- "Live" indicator ---- */
   .live-dot {
@@ -877,8 +871,8 @@
 
   /* The eighth tile points down to the Projects section; no "live" light on it */
   .app-icon--more {
-    --app-bg: var(--paper);
-    --app-fg: var(--vermilion-ink);
+    background: var(--paper);
+    color: var(--vermilion-ink);
     border-style: dashed;
     box-shadow: none;
   }
