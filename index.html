@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Nikhil Amin — Senior Java Full Stack Developer &amp; AI Builder, Bengaluru</title>
     <meta name="description"
-        content="Nikhil Amin — Senior Java Full Stack Developer and AI builder in Bengaluru, India. Java 21, Spring Boot, Spring WebFlux, React, Kafka and AWS; GenAI with Claude, Gemini and Vertex AI. Builds and runs live apps on AWS, and also sketches and writes the Jai Veeru Java Adventures." />
+        content="Nikhil Amin — Senior Java Full Stack Developer and AI builder in Bengaluru, India. Java 21, Spring Boot, Spring WebFlux, React, Kafka and AWS; GenAI with Claude, Gemini and Vertex AI. Builds and runs seven live apps on AWS, from Spring Boot services to serverless Lambda apps, and also sketches and writes the Jai Veeru Java Adventures." />
     <meta name="author" content="Nikhil Amin" />
     <meta name="theme-color" content="#F7F4EC" />
     <link rel="canonical" href="https://nikhilamin.com/" />
@@ -226,7 +226,7 @@
                 <!-- Dock: live apps -->
                 <aside class="dock" aria-labelledby="dock-title" data-reveal>
                     <p class="dock__label"><span class="live-dot" aria-hidden="true"></span>Now live</p>
-                    <h2 id="dock-title" class="dock__title">Three apps, <em>in production</em></h2>
+                    <h2 id="dock-title" class="dock__title">Seven apps, <em>in production</em></h2>
                     <ul class="dock__apps">
                         <li>
                             <a class="app" href="https://cooknote.nikhilamin.com" target="_blank" rel="noopener">
@@ -252,9 +252,47 @@
                                 <span class="visually-hidden">(opens the live app in a new tab)</span>
                             </a>
                         </li>
+                        <li>
+                            <a class="app" href="https://quickpoll.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--quickpoll" aria-hidden="true">Qp</span>
+                                <span class="app__name">QuickPoll</span>
+                                <span class="app__what">Live polls</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app" href="https://togetherplan.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--togetherplan" aria-hidden="true">Tp</span>
+                                <span class="app__name">Together<wbr />Plan</span>
+                                <span class="app__what">Wedding planner</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app" href="https://chatroom.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--chatroom" aria-hidden="true">Cr</span>
+                                <span class="app__name">Chat Room</span>
+                                <span class="app__what">Real-time chat</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app" href="https://wetrack.nikhilamin.com" target="_blank" rel="noopener">
+                                <span class="app-icon app-icon--wetrack" aria-hidden="true">Wt</span>
+                                <span class="app__name">WeTrack</span>
+                                <span class="app__what">Shared expenses</span>
+                                <span class="visually-hidden">(opens the live app in a new tab)</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="app app--more" href="#projects">
+                                <span class="app-icon app-icon--more" aria-hidden="true">
+                                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></span>
+                                <span class="app__name">How they’re built</span>
+                                <span class="app__what">Stacks &amp; code</span>
+                            </a>
+                        </li>
                     </ul>
-                    <a class="link-arrow dock__more" href="#projects">How they’re built
-                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a>
                 </aside>
 
                 <!-- In this issue (table of contents) -->
@@ -342,7 +380,7 @@
                 <header class="section-head" data-reveal>
                     <p class="section-head__num">§ 02</p>
                     <h2 id="projects-title" class="section-head__title">Things I’ve <em>built</em></h2>
-                    <p class="section-head__dek">Three apps live on AWS, a shelf of repos from college to now, and
+                    <p class="section-head__dek">Seven apps live on AWS, a shelf of repos from college to now, and
                         the side projects I build in public at Tactical Hacker.</p>
                 </header>
 
@@ -453,6 +491,126 @@
                     </li>
                 </ul>
 
+                <h3 class="subhead subhead--spaced" data-reveal>Serverless on AWS · Amplify, Lambda and the CDK, deployed by GitHub Actions with OIDC</h3>
+                <ul class="projects projects--compact" aria-label="Live serverless projects">
+                    <li class="project project--compact" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--quickpoll" aria-hidden="true">Qp</span>
+                            <div>
+                                <h3 class="project__name">QuickPoll</h3>
+                                <p class="project__host mono">quickpoll.<wbr />nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">Make a poll, share a link or an 8-character code, and watch the votes come in. No sign-up to vote.</p>
+                        <p class="project__note"><span class="project__year mono">2025 → 2026</span> Moved off Appwrite onto its own API, with one vote per browser enforced by the database.</p>
+                        <ul class="tag-row" aria-label="QuickPoll tech stack">
+                            <li class="tag">Next.js 16</li>
+                            <li class="tag">Express 5</li>
+                            <li class="tag">MongoDB Atlas</li>
+                            <li class="tag">AWS Lambda</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://quickpoll.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> QuickPoll
+                                    (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/quickpoll-app"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for QuickPoll on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="project project--compact" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--togetherplan" aria-hidden="true">Tp</span>
+                            <div>
+                                <h3 class="project__name">TogetherPlan</h3>
+                                <p class="project__host mono">togetherplan.<wbr />nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">A wedding planner for two: a shared checklist, a calendar of deadlines and a countdown to the day.</p>
+                        <p class="project__note"><span class="project__year mono">2025 → 2026</span> First built on Firebase and GitHub Pages, now on its own sign-in and API on AWS.</p>
+                        <ul class="tag-row" aria-label="TogetherPlan tech stack">
+                            <li class="tag">Next.js 16</li>
+                            <li class="tag">TypeScript</li>
+                            <li class="tag">MongoDB Atlas</li>
+                            <li class="tag">AWS Lambda</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://togetherplan.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> TogetherPlan
+                                    (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/together-plan"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for TogetherPlan on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="project project--compact" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--chatroom" aria-hidden="true">Cr</span>
+                            <div>
+                                <h3 class="project__name">Chat Room</h3>
+                                <p class="project__host mono">chatroom.<wbr />nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">A public chat room where every message shows up for everyone the moment it’s sent.</p>
+                        <p class="project__note"><span class="project__year mono">2018 → 2026</span> A PHP app that checked for new messages every second, rebuilt on WebSockets. A quiet room costs close to nothing to run.</p>
+                        <ul class="tag-row" aria-label="Chat Room tech stack">
+                            <li class="tag">WebSockets</li>
+                            <li class="tag">TypeScript</li>
+                            <li class="tag">DynamoDB</li>
+                            <li class="tag">AWS Lambda</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://chatroom.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> Chat Room
+                                    (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/Chat-Room"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for Chat Room on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+                    <li class="project project--compact" data-reveal>
+                        <div class="project__head">
+                            <span class="app-icon app-icon--wetrack" aria-hidden="true">Wt</span>
+                            <div>
+                                <h3 class="project__name">WeTrack</h3>
+                                <p class="project__host mono">wetrack.<wbr />nikhilamin.com</p>
+                            </div>
+                            <p class="status"><span class="live-dot" aria-hidden="true"></span>Live</p>
+                        </div>
+                        <p class="project__dek">Shared expenses for a couple: both log what they spend and see where the money went and who owes whom.</p>
+                        <p class="project__note"><span class="project__year mono">2026</span> Built from scratch. Each partner’s changes reach the other’s screen within seconds.</p>
+                        <ul class="tag-row" aria-label="WeTrack tech stack">
+                            <li class="tag">React 19</li>
+                            <li class="tag">Express 5</li>
+                            <li class="tag">MongoDB Atlas</li>
+                            <li class="tag">AWS Lambda</li>
+                        </ul>
+                        <div class="project__links">
+                            <a class="btn btn--small btn--primary" href="https://wetrack.nikhilamin.com"
+                                target="_blank" rel="noopener">Visit live<span class="visually-hidden"> WeTrack
+                                    (opens in a new tab)</span>
+                                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                            <a class="btn btn--small" href="https://github.com/nikhil-amin/wetrack-app"
+                                target="_blank" rel="noopener">
+                                <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+                                Code<span class="visually-hidden"> for WeTrack on GitHub (opens in a new
+                                    tab)</span></a>
+                        </div>
+                    </li>
+                </ul>
+
                 <h3 class="subhead subhead--spaced" data-reveal>More on GitHub · from college labs to Spring Boot</h3>
                 <ul class="repos" aria-label="Selected GitHub repositories">
                     <li data-reveal>
@@ -488,38 +646,6 @@
                         </a>
                     </li>
                     <li data-reveal>
-                        <a class="repo" href="https://github.com/nikhil-amin/together-plan" target="_blank" rel="noopener">
-                            <span class="repo__top">
-                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
-                                <span class="repo__name">together-plan</span>
-                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-                            </span>
-                            <span class="repo__dek">TogetherPlan: couples plan their wedding together with a shared checklist, a calendar and a countdown to the day.</span>
-                            <span class="repo__meta">
-                                <span class="repo__lang"><span class="lang-dot lang-dot--typescript" aria-hidden="true"></span>TypeScript</span>
-                                    <span>Next.js · Firebase</span>
-                                    <span>2025</span>
-                            </span>
-                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
-                        </a>
-                    </li>
-                    <li data-reveal>
-                        <a class="repo" href="https://github.com/nikhil-amin/quickpoll-app" target="_blank" rel="noopener">
-                            <span class="repo__top">
-                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
-                                <span class="repo__name">quickpoll-app</span>
-                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-                            </span>
-                            <span class="repo__dek">QuickPoll: real-time polls with live vote updates, and no sign-up needed to vote.</span>
-                            <span class="repo__meta">
-                                <span class="repo__lang"><span class="lang-dot lang-dot--javascript" aria-hidden="true"></span>JavaScript</span>
-                                    <span>Next.js · Appwrite</span>
-                                    <span>2025</span>
-                            </span>
-                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
-                        </a>
-                    </li>
-                    <li data-reveal>
                         <a class="repo" href="https://github.com/nikhil-amin/Patna-Car-Rental" target="_blank" rel="noopener">
                             <span class="repo__top">
                                 <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
@@ -532,23 +658,6 @@
                                     <span>MySQL · Bootstrap</span>
                                     <span>2018</span>
                                     <span class="repo__stars"><span aria-hidden="true">★</span> 21<span class="visually-hidden"> stars</span></span>
-                            </span>
-                            <span class="visually-hidden">(opens GitHub in a new tab)</span>
-                        </a>
-                    </li>
-                    <li data-reveal>
-                        <a class="repo" href="https://github.com/nikhil-amin/Chat-Room" target="_blank" rel="noopener">
-                            <span class="repo__top">
-                                <svg class="icon repo__gh" aria-hidden="true"><use href="#i-github" /></svg>
-                                <span class="repo__name">Chat-Room</span>
-                                <svg class="icon repo__arrow" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-                            </span>
-                            <span class="repo__dek">A real-time chat room built with PHP, PDO and AJAX.</span>
-                            <span class="repo__meta">
-                                <span class="repo__lang"><span class="lang-dot lang-dot--php" aria-hidden="true"></span>PHP</span>
-                                    <span>MySQL · AJAX</span>
-                                    <span>2018</span>
-                                    <span class="repo__stars"><span aria-hidden="true">★</span> 8<span class="visually-hidden"> stars</span></span>
                             </span>
                             <span class="visually-hidden">(opens GitHub in a new tab)</span>
                         </a>

@@ -46,6 +46,9 @@
     --app-cooknote: #D9A21B;      /* CookNote "turmeric" */
     --app-foodexploria: #FF705D;  /* Food Exploria "coral" */
     --app-notesbynerds: #1D6B3F;  /* Notes by Nerds brand green */
+    --app-quickpoll: #2563EB;     /* QuickPoll blue */
+    --app-togetherplan: #E4677C;  /* TogetherPlan rose */
+    --app-wetrack: #14B87A;       /* WeTrack brand mint */
     --th-orange: #F97316;         /* Tactical Hacker mark */
 
     /* Type */
@@ -335,6 +338,11 @@
   .app-icon--cooknote { --app-bg: var(--app-cooknote); --app-fg: var(--ink); }
   .app-icon--foodexploria { --app-bg: var(--app-foodexploria); --app-fg: var(--ink); }
   .app-icon--notesbynerds { --app-bg: var(--app-notesbynerds); --app-fg: var(--paper); }
+  .app-icon--quickpoll { --app-bg: var(--app-quickpoll); --app-fg: var(--paper); }
+  .app-icon--togetherplan { --app-bg: var(--app-togetherplan); --app-fg: var(--ink); }
+  /* Chat Room's own green sits too close to Notes by Nerds, so it takes the ink tile */
+  .app-icon--chatroom { --app-bg: var(--ink); --app-fg: var(--paper); }
+  .app-icon--wetrack { --app-bg: var(--app-wetrack); --app-fg: var(--ink); }
 
   /* ---- "Live" indicator ---- */
   .live-dot {
@@ -820,9 +828,15 @@
 
   .dock__apps {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem 0.25rem;
     margin-top: 0.5rem;
+  }
+
+  /* Seven apps plus a "how they're built" tile: smaller icons on phones */
+  .dock__apps .app-icon { --size: 3.25rem; }
+  @media (min-width: 37.5em) {
+    .dock__apps .app-icon { --size: 4rem; }
   }
 
   .app {
@@ -855,6 +869,22 @@
   .dock__apps li:nth-child(1) .app-icon { rotate: -3deg; }
   .dock__apps li:nth-child(2) .app-icon { rotate: 2deg; }
   .dock__apps li:nth-child(3) .app-icon { rotate: -1.5deg; }
+  .dock__apps li:nth-child(4) .app-icon { rotate: 2.5deg; }
+  .dock__apps li:nth-child(5) .app-icon { rotate: 1.5deg; }
+  .dock__apps li:nth-child(6) .app-icon { rotate: -2.5deg; }
+  .dock__apps li:nth-child(7) .app-icon { rotate: 3deg; }
+  .dock__apps li:nth-child(8) .app-icon { rotate: -2deg; }
+
+  /* The eighth tile points down to the Projects section; no "live" light on it */
+  .app-icon--more {
+    --app-bg: var(--paper);
+    --app-fg: var(--vermilion-ink);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .app-icon--more .icon { width: 40%; height: 40%; }
+  .app--more .app-icon::after { content: none; }
+  .app--more:hover .app-icon { box-shadow: 3px 3px 0 var(--ink); }
 
   .app__name {
     font-family: var(--font-display);
@@ -1120,6 +1150,16 @@
 
   .subhead--spaced { margin-top: clamp(3.5rem, 7vw, 5rem); }
 
+  /* Serverless tier: four smaller cards, two or four across */
+  .project--compact { gap: 0.8rem; padding: clamp(1rem, 3vw, 1.35rem); }
+  .project--compact .project__head { gap: 0.8rem; padding-bottom: 0.8rem; }
+  .project--compact .project__head .app-icon { --size: 2.75rem; }
+  .project--compact .project__dek { font-size: var(--step--1); line-height: 1.5; }
+  .project--compact .project__note { padding: 0.6rem 0.75rem; font-size: 0.8rem; }
+  .project--compact .project__host { overflow-wrap: normal; } /* break only at the <wbr> after the subdomain */
+  .project--compact .project__links { gap: 0.5rem; padding-top: 0.8rem; }
+  .project--compact .project__links .btn { flex: 1 1 auto; justify-content: center; gap: 0.35rem; padding-inline: 0.5rem; }
+
   /* More on GitHub: compact repo cards, the whole card is the link */
   .repos {
     display: grid;
@@ -1291,13 +1331,19 @@
 
   @media (min-width: 37.5em) {
     .repos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (min-width: 56.25em) {
     .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .projects--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .project__name { font-size: var(--step-1); }
     .repos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .elsewhere { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 75em) {
+    .projects--compact { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
   /* ================= Experience ================= */

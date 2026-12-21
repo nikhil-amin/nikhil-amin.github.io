@@ -4,7 +4,7 @@ The personal website and portfolio of **Nikhil Amin**, a Senior Java Full Stack 
 
 **Live site: [nikhilamin.com](https://nikhilamin.com)**
 
-It covers my projects (the live apps CookNote, Food Exploria and Notes by Nerds, selected GitHub repos and Tactical Hacker), my experience and skills, my artworks, my writing (including the *Jai Veeru Java Adventures* series on Medium), my certificates and badges, and how to get in touch. My résumé can be downloaded from the site.
+It covers my projects (seven live apps: CookNote, Food Exploria and Notes by Nerds, plus the serverless QuickPoll, TogetherPlan, Chat Room and WeTrack; selected GitHub repos; and Tactical Hacker), my experience and skills, my artworks, my writing (including the *Jai Veeru Java Adventures* series on Medium), my certificates and badges, and how to get in touch. My résumé can be downloaded from the site.
 
 ## Tech stack
 
